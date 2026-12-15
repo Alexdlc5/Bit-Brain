@@ -225,7 +225,7 @@ tests and tools; the extension itself is Lua and needs nothing but Aseprite.
 
 BitBrain is released under the [MIT license](LICENSE).
 
-The logo uses three colors of DawnBringer 32, the palette Aseprite starts with. Text in the
+The logo uses eight colors of DawnBringer 32, the palette Aseprite starts with. Text in the
 images on this page is set in the Aseprite Font by David Capello, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings show Aseprite's default
 theme.
