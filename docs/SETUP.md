@@ -15,7 +15,7 @@ It takes a few minutes. Nothing here needs an API key or an account.
 ## 1. Install the extension
 
 1. Download `bitbrain-0.4.1.aseprite-extension` from the
-   [Releases page](https://github.com/Alexdlc5/BitBrain_for_Aseprite/releases). To build it yourself instead, run
+   [Releases page](https://github.com/Alexdlc5/Bit-Brain/releases). To build it yourself instead, run
    `python build.py` in this repository; the file is written to `dist/`.
 2. In Aseprite choose Edit > Preferences > Extensions > Add Extension and pick the file.
 3. Open the window from Sprite > BitBrain > Open / Close Window.
@@ -73,7 +73,7 @@ BitBrain works with whichever AI assistant you already use. Pick the row that fi
 Install the plugin once:
 
 ```
-/plugin marketplace add Alexdlc5/BitBrain_for_Aseprite
+/plugin marketplace add Alexdlc5/Bit-Brain
 /plugin install bitbrain@bitbrain
 ```
 
