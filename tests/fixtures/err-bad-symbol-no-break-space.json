@@ -1,0 +1,41 @@
+{
+  "name": "err-bad-symbol-no-break-space",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "a no-break space is a symbol, not a gap",
+        "frames": [["..AA..", ".A\u00a0BA.", ".AB\u00e0A.", "..AA.."]]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-symbol", "bad-symbol"],
+    "messages": [
+      "option 1, frame 1, row 2: symbol \"\u00a0\" is not in the palette",
+      "option 1, frame 1, row 3: symbol \"\u00e0\" is not in the palette"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "ok-run-whole-numbers",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "whole numbers written with a point, symbols with gaps",
+        "frames": [
+          {
+            "from": "current",
+            "runs": [[2.0, 1.0, "C C"], [0, 3, ""], [5, 0, "E"], [1, 2, "."]]
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "options": 1,
+    "labels": ["whole numbers written with a point, symbols with gaps"],
+    "frames": [
+      [["..AA.E", ".ACCA.", "..BBA.", "..AA.."]]
+    ]
+  }
+}

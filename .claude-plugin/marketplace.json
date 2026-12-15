@@ -1,0 +1,11 @@
+{
+  "name": "bitbrain",
+  "owner": { "name": "BitBrain authors" },
+  "plugins": [
+    {
+      "name": "bitbrain",
+      "source": "./plugins/bitbrain",
+      "description": "Drawing assistant for BitBrain, the Aseprite extension for human-directed pixel art and animation."
+    }
+  ]
+}

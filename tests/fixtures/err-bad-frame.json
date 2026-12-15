@@ -1,0 +1,48 @@
+{
+  "name": "err-bad-frame",
+  "request": {
+    "protocol": 1,
+    "id": "0001-motion",
+    "session": "20261214-081502-4821",
+    "step": "mot1",
+    "stage": "motion",
+    "width": 6,
+    "height": 4,
+    "frames": 4,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "swaying",
+    "note": "",
+    "shape": false,
+    "reference": ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+    "current": [
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."]
+    ],
+    "locked": [false, false, false, false],
+    "pinned": [false, false, false, false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "four wrong kinds of frame",
+        "frames": ["same", 7, {"from": "current"}, ["..AA..", 3, ".ABBA.", "..AA.."]]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-frame", "bad-frame", "bad-frame", "bad-frame"],
+    "messages": [
+      "option 1, frame 1: not a grid, a change list or \"keep\"",
+      "option 1, frame 2: not a grid, a change list or \"keep\"",
+      "option 1, frame 3: not a grid, a change list or \"keep\"",
+      "option 1, frame 4: not a grid, a change list or \"keep\""
+    ]
+  }
+}

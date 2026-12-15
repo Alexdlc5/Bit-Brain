@@ -1,0 +1,6 @@
+# Store and check out text with LF everywhere; keep test fixtures byte for byte.
+* text=auto eol=lf
+tests/fixtures/** -text
+*.png binary
+*.gif binary
+*.aseprite-extension binary

@@ -1,0 +1,50 @@
+{
+  "name": "err-null-in-list",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 2,
+    "options": 2,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."], false],
+    "locked": [false, false],
+    "pinned": [false, false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {"label": "a frame left out", "frames": [null, "keep"]},
+      {
+        "label": "a row left out",
+        "frames": [
+          ["..AA..", null, ".ABBA.", "..AA.."],
+          {
+            "from": "current",
+            "runs": [null, [0, 0, null]]
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-frame", "bad-frame", "bad-run", "bad-run"],
+    "messages": [
+      "option 1, frame 1: not a grid, a change list or \"keep\"",
+      "option 2, frame 1: not a grid, a change list or \"keep\"",
+      "option 2, frame 2, run 1: must be [x, y, \"SYMBOLS\"]",
+      "option 2, frame 2, run 2: must be [x, y, \"SYMBOLS\"]"
+    ]
+  }
+}

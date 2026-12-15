@@ -1,0 +1,82 @@
+{
+  "name": "err-cap-30",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 8,
+    "height": 8,
+    "frames": 1,
+    "options": 4,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "every row one short (1)",
+        "frames": [["..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA."]]
+      },
+      {
+        "label": "every row one short (2)",
+        "frames": [["..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA."]]
+      },
+      {
+        "label": "every row one short (3)",
+        "frames": [["..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA."]]
+      },
+      {
+        "label": "every row one short (4)",
+        "frames": [["..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA.", "..ABBA."]]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length", "row-length"],
+    "messages": [
+      "option 1, frame 1, row 1: 7 symbols, expected 8",
+      "option 1, frame 1, row 2: 7 symbols, expected 8",
+      "option 1, frame 1, row 3: 7 symbols, expected 8",
+      "option 1, frame 1, row 4: 7 symbols, expected 8",
+      "option 1, frame 1, row 5: 7 symbols, expected 8",
+      "option 1, frame 1, row 6: 7 symbols, expected 8",
+      "option 1, frame 1, row 7: 7 symbols, expected 8",
+      "option 1, frame 1, row 8: 7 symbols, expected 8",
+      "option 2, frame 1, row 1: 7 symbols, expected 8",
+      "option 2, frame 1, row 2: 7 symbols, expected 8",
+      "option 2, frame 1, row 3: 7 symbols, expected 8",
+      "option 2, frame 1, row 4: 7 symbols, expected 8",
+      "option 2, frame 1, row 5: 7 symbols, expected 8",
+      "option 2, frame 1, row 6: 7 symbols, expected 8",
+      "option 2, frame 1, row 7: 7 symbols, expected 8",
+      "option 2, frame 1, row 8: 7 symbols, expected 8",
+      "option 3, frame 1, row 1: 7 symbols, expected 8",
+      "option 3, frame 1, row 2: 7 symbols, expected 8",
+      "option 3, frame 1, row 3: 7 symbols, expected 8",
+      "option 3, frame 1, row 4: 7 symbols, expected 8",
+      "option 3, frame 1, row 5: 7 symbols, expected 8",
+      "option 3, frame 1, row 6: 7 symbols, expected 8",
+      "option 3, frame 1, row 7: 7 symbols, expected 8",
+      "option 3, frame 1, row 8: 7 symbols, expected 8",
+      "option 4, frame 1, row 1: 7 symbols, expected 8",
+      "option 4, frame 1, row 2: 7 symbols, expected 8",
+      "option 4, frame 1, row 3: 7 symbols, expected 8",
+      "option 4, frame 1, row 4: 7 symbols, expected 8",
+      "option 4, frame 1, row 5: 7 symbols, expected 8",
+      "option 4, frame 1, row 6: 7 symbols, expected 8",
+      "and 2 more problems not listed here; check the whole reply, not only the lines above"
+    ]
+  }
+}

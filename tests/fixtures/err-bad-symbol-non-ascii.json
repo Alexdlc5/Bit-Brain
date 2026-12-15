@@ -1,0 +1,40 @@
+{
+  "name": "err-bad-symbol-non-ascii",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "block characters are counted as one symbol each",
+        "frames": [["..AA..", ".A\u2588\u2588A.", ".ABBA.", "..AA.."]]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-symbol"],
+    "messages": [
+      "option 1, frame 1, row 2: symbol \"\u2588\" is not in the palette"
+    ]
+  }
+}

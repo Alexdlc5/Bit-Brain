@@ -1,0 +1,40 @@
+{
+  "name": "err-bad-option",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 3,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {"label": "fine", "frames": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]},
+      {"label": "no frames here"},
+      "a second idea, described in words"
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-option", "bad-option"],
+    "messages": [
+      "option 2 has no \"frames\" list",
+      "option 3 has no \"frames\" list"
+    ]
+  }
+}

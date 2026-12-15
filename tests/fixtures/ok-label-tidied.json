@@ -1,0 +1,51 @@
+{
+  "name": "ok-label-tidied",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 3,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "  d\u00e9j\u00e0 ",
+        "frames": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+      },
+      {
+        "label": "two\twords\n\nhere\u00a0",
+        "frames": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+      },
+      {
+        "label": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\u00e9tail that is cut off",
+        "frames": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "options": 3,
+    "labels": ["d\u00e9j\u00e0", "two words here\u00a0", "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\u00e9"],
+    "frames": [
+      [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+      [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+      [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+    ]
+  }
+}

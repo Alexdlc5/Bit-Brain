@@ -1,0 +1,44 @@
+{
+  "name": "ok-change-list-reference",
+  "request": {
+    "protocol": 1,
+    "id": "0001-motion",
+    "session": "20261214-081502-4821",
+    "step": "mot1",
+    "stage": "motion",
+    "width": 6,
+    "height": 4,
+    "frames": 2,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "swaying in the wind",
+    "note": "",
+    "shape": false,
+    "reference": ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."], ["..AA..", ".ACCA.", ".ACCA.", "..AA.."]],
+    "locked": [false, false],
+    "pinned": [false, false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "gentle sway",
+        "frames": [
+          {"from": "reference", "runs": [[1, 0, "A"], [4, 0, "."], [5, 3, "A"]]},
+          {"from": "reference", "runs": []}
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "options": 1,
+    "labels": ["gentle sway"],
+    "frames": [
+      [[".AAA..", ".ABBA.", ".ABBA.", "..AA.A"], ["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+    ]
+  }
+}

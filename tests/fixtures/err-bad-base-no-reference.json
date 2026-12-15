@@ -1,0 +1,40 @@
+{
+  "name": "err-bad-base-no-reference",
+  "request": {
+    "protocol": 1,
+    "id": "0001-detail",
+    "session": "20261214-081502-4821",
+    "step": "detail",
+    "stage": "detail",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "nothing to refer to; the runs are not looked at",
+        "frames": [{"from": "reference", "runs": [[9, 9, "x"]]}]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-base"],
+    "messages": [
+      "option 1, frame 1: there is no \"reference\" to change from"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "err-frames-count",
+  "request": {
+    "protocol": 1,
+    "id": "0001-motion",
+    "session": "20261214-081502-4821",
+    "step": "mot1",
+    "stage": "motion",
+    "width": 6,
+    "height": 4,
+    "frames": 4,
+    "options": 2,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "swaying",
+    "note": "",
+    "shape": false,
+    "reference": ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+    "current": [
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+      ["..AA..", ".ABBA.", ".ABBA.", "..AA.."]
+    ],
+    "locked": [false, false, false, false],
+    "pinned": [false, false, false, false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "one short",
+        "frames": [
+          ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+          ["..AA..", ".ACCA.", ".ACCA.", "..AA.."],
+          ["..AA..", ".ABBA.", ".ABBA.", "..AA.."]
+        ]
+      },
+      {"label": "one over", "frames": ["keep", "keep", "keep", "keep", "keep"]}
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["frames-count", "frames-count"],
+    "messages": [
+      "option 1: 3 frames, expected 4",
+      "option 2: 5 frames, expected 4"
+    ]
+  }
+}

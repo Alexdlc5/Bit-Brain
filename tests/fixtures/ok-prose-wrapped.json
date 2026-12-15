@@ -1,0 +1,34 @@
+{
+  "name": "ok-prose-wrapped",
+  "request": {
+    "protocol": 1,
+    "id": "0001-colour",
+    "session": "20261214-081502-4821",
+    "step": "colour",
+    "stage": "colour",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": "Here is one take on the lantern, as asked.\n\n{\"options\": [{\"label\": \"tall, with a \\\"}\\\" notch and an open { too\", \"frames\": [[\"..AA..\", \".ABBA.\", \".ABBA.\", \"..AA..\"]]}]}\n\nTell me if you want {more} of these.",
+  "expect": {
+    "ok": true,
+    "options": 1,
+    "labels": ["tall, with a \"}\" notch and an open { too"],
+    "frames": [
+      [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]]
+    ]
+  }
+}

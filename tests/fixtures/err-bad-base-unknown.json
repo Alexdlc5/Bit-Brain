@@ -1,0 +1,41 @@
+{
+  "name": "err-bad-base-unknown",
+  "request": {
+    "protocol": 1,
+    "id": "0001-motion",
+    "session": "20261214-081502-4821",
+    "step": "mot1",
+    "stage": "motion",
+    "width": 6,
+    "height": 4,
+    "frames": 2,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "swaying",
+    "note": "",
+    "shape": false,
+    "reference": ["..AA..", ".ABBA.", ".ABBA.", "..AA.."],
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."], ["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+    "locked": [false, false],
+    "pinned": [false, false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "unknown base, then no base named",
+        "frames": [{"from": "previous", "runs": [[2, 1, "CC"]]}, {"runs": [[2, 1, "CC"]]}]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-base", "bad-base"],
+    "messages": [
+      "option 1, frame 1: \"from\" must be \"current\" or \"reference\"",
+      "option 1, frame 2: \"from\" must be \"current\" or \"reference\""
+    ]
+  }
+}

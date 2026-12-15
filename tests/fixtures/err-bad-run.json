@@ -1,0 +1,66 @@
+{
+  "name": "err-bad-run",
+  "request": {
+    "protocol": 1,
+    "id": "0001-detail",
+    "session": "20261214-081502-4821",
+    "step": "detail",
+    "stage": "detail",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 1,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "every way a run can go wrong",
+        "frames": [
+          {
+            "from": "current",
+            "runs": [
+              [4, 0, "ABC"],
+              [-1, 1, "A"],
+              [0, 4, "A"],
+              [0, 0],
+              ["0", 1, "A"],
+              [true, 1, "A"],
+              [1, 1, 7],
+              [0, 2, "AxA"],
+              [5, 3, "Ax"],
+              [2, 2, "BB"],
+              "oops"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "codes": ["bad-run", "bad-run", "bad-run", "bad-run", "bad-run", "bad-run", "bad-run", "bad-symbol", "bad-run", "bad-run"],
+    "messages": [
+      "option 1, frame 1, run 1: leaves the canvas",
+      "option 1, frame 1, run 2: leaves the canvas",
+      "option 1, frame 1, run 3: leaves the canvas",
+      "option 1, frame 1, run 4: must be [x, y, \"SYMBOLS\"]",
+      "option 1, frame 1, run 5: must be [x, y, \"SYMBOLS\"]",
+      "option 1, frame 1, run 6: must be [x, y, \"SYMBOLS\"]",
+      "option 1, frame 1, run 7: must be [x, y, \"SYMBOLS\"]",
+      "option 1, frame 1, run 8: symbol \"x\" is not in the palette",
+      "option 1, frame 1, run 9: leaves the canvas",
+      "option 1, frame 1, run 11: must be [x, y, \"SYMBOLS\"]"
+    ]
+  }
+}

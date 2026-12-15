@@ -1,0 +1,40 @@
+{
+  "name": "ok-shape-hash",
+  "request": {
+    "protocol": 1,
+    "id": "0001-shape",
+    "session": "20261214-081502-4821",
+    "step": "shape",
+    "stage": "shape",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 2,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [false],
+    "locked": [false],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {"label": "round", "frames": [["..##..", ".####.", ".####.", "..##.."]]},
+      {"label": "hollow", "frames": [["..##..", ".#..#.", ".#..#.", "..##.."]]}
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "options": 2,
+    "labels": ["round", "hollow"],
+    "frames": [
+      [["..##..", ".####.", ".####.", "..##.."]],
+      [["..##..", ".#..#.", ".#..#.", "..##.."]]
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "ok-change-list-current",
+  "request": {
+    "protocol": 1,
+    "id": "0001-detail",
+    "session": "20261214-081502-4821",
+    "step": "detail",
+    "stage": "detail",
+    "width": 6,
+    "height": 4,
+    "frames": 1,
+    "options": 2,
+    "palette": [["A", "#1a1c2c"], ["B", "#5d275d"], ["C", "#b13e53"], ["D", "#ef7d57"], ["E", "#ffcd75"]],
+    "subject": "a paper lantern",
+    "style": "clean, chunky",
+    "title": "",
+    "note": "",
+    "shape": false,
+    "reference": false,
+    "current": [["..AA..", ".ABBA.", ".ABBA.", "..AA.."]],
+    "locked": [["......", "..#...", "......", "......"]],
+    "pinned": [false],
+    "only": false
+  },
+  "reply": {
+    "options": [
+      {
+        "label": "lit from above",
+        "frames": [{"from": "current", "runs": [[2, 1, "CC"], [0, 0, "E"], [2, 3, ".."], [3, 1, "D"]]}]
+      },
+      {"label": "redrawn", "frames": [["..AA..", ".ACCA.", ".ACCA.", "..AA.."]]}
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "options": 2,
+    "labels": ["lit from above", "redrawn"],
+    "frames": [
+      [["E.AA..", ".ACDA.", ".ABBA.", "......"]],
+      [["..AA..", ".ACCA.", ".ACCA.", "..AA.."]]
+    ]
+  }
+}
