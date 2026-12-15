@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alexdlc5/bitbrain/releases/latest"><img src="https://img.shields.io/github/v/release/Alexdlc5/bitbrain?style=flat-square&label=release&color=76428a" alt="Latest release"></a>
+  <a href="https://github.com/Alexdlc5/BitBrain_for_Aseprite/releases/latest"><img src="https://img.shields.io/github/v/release/Alexdlc5/BitBrain_for_Aseprite?style=flat-square&label=release&color=76428a" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Aseprite-1.3.14%2B-d77bba?style=flat-square" alt="Aseprite 1.3.14 or later">
   <img src="https://img.shields.io/badge/API%20key-not%20needed-37946e?style=flat-square" alt="No API key needed">
-  <a href="https://github.com/Alexdlc5/bitbrain/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Alexdlc5/bitbrain/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
+  <a href="https://github.com/Alexdlc5/BitBrain_for_Aseprite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Alexdlc5/BitBrain_for_Aseprite/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3f3f74?style=flat-square" alt="MIT license"></a>
 </p>
 
@@ -62,7 +62,7 @@ BitBrain one API key instead. That is optional, and the last row below.
 ### 1. Install the extension
 
 Download `bitbrain-0.4.0.aseprite-extension` from the
-[Releases page](https://github.com/Alexdlc5/bitbrain/releases). In Aseprite choose
+[Releases page](https://github.com/Alexdlc5/BitBrain_for_Aseprite/releases). In Aseprite choose
 Edit > Preferences > Extensions > Add Extension and pick the file. The window then opens from
 Sprite > BitBrain > Open / Close Window.
 
@@ -85,7 +85,7 @@ your disk, it refuses to write outside the shared folder, and it is short enough
 
 | You use | Do this |
 |---|---|
-| **Claude Code or the Claude desktop app** | Run `/plugin marketplace add Alexdlc5/bitbrain`, then `/plugin install bitbrain@bitbrain`. After that say "answer Aseprite", "draw me a paper lantern" or "keep watching", or type `/bitbrain:draw`. |
+| **Claude Code or the Claude desktop app** | Run `/plugin marketplace add Alexdlc5/BitBrain_for_Aseprite`, then `/plugin install bitbrain@bitbrain`. After that say "answer Aseprite", "draw me a paper lantern" or "keep watching", or type `/bitbrain:draw`. |
 | **Another coding agent** (Codex, Gemini CLI, Cursor, Copilot and others) | Open it in the shared folder (More... > "Folder and help" in the BitBrain window shows where it is; usually `BitBrain` in your home folder) and say "answer the BitBrain request". The folder's `AGENTS.md` (or `BITBRAIN-PLAYBOOK.md`, if you edited `AGENTS.md` yourself) has everything it needs; many agents read that file by themselves, and you can always tell yours to read it first. To have it set itself up properly, open this repository in it and say: *"Read AGENTS.md and docs/PORTING.md, then set BitBrain up for you."* |
 | **Any chat window** (ChatGPT, Gemini, Claude.ai and others) | Choose More... > "Assistant" > "A chat window" once. From then on "Ask for options" copies the request for you: paste it into the chat, copy the whole answer, press "Paste reply". The options appear at once. |
 | **One API key** (optional) | Choose More... > "Assistant" > "An AI service, with my API key", paste the key and press OK. One [OpenRouter](https://openrouter.ai/keys) key reaches Claude, GPT, Gemini and many more: leave Model empty for Claude Opus, or type any model OpenRouter lists. Anthropic, OpenAI and Google keys work too. "Ask for options" then sends the request itself, and the options arrive on their own. |
