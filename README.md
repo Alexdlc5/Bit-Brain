@@ -11,6 +11,7 @@
   <a href="https://github.com/Alexdlc5/bitbrain/releases/latest"><img src="https://img.shields.io/github/v/release/Alexdlc5/bitbrain?style=flat-square&label=release&color=76428a" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Aseprite-1.3.14%2B-d77bba?style=flat-square" alt="Aseprite 1.3.14 or later">
   <img src="https://img.shields.io/badge/API%20key-not%20needed-37946e?style=flat-square" alt="No API key needed">
+  <a href="https://github.com/Alexdlc5/bitbrain/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Alexdlc5/bitbrain/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3f3f74?style=flat-square" alt="MIT licence"></a>
 </p>
 
