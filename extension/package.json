@@ -2,7 +2,7 @@
   "name": "bitbrain",
   "displayName": "BitBrain",
   "description": "Human-directed, AI-assisted pixel art and animation. Build a piece in stages and review, edit and approve each one; your own assistant draws the options, and nothing replaces your work until you say so.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "bitbrain",
   "license": "MIT",
   "categories": ["Scripts"],

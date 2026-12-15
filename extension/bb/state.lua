@@ -2,7 +2,7 @@
 -- inside the .aseprite file (as an extension property on the sprite), so it is
 -- saved with the artwork and follows undo and redo.
 --
--- A piece is a still built in three steps (Shape, Colour, Detail) followed by
+-- A piece is a still built in three steps (Shape, Color, Detail) followed by
 -- any number of variations and motions, each of which starts from approved work.
 -- Nothing here touches pixels or layers; see canvas.lua and pipeline.lua.
 return function(import)
@@ -14,7 +14,7 @@ return function(import)
   M.MIN_FRAMES, M.MAX_FRAMES = 2, 24
   local MAX_TITLE, MAX_TAG = 28, 24
 
-  M.KIND_TITLE = { shape = "Shape", colour = "Colour", detail = "Detail", variation = "Variation", motion = "Motion" }
+  M.KIND_TITLE = { shape = "Shape", colour = "Color", detail = "Detail", variation = "Variation", motion = "Motion" }
 
   -- Which layer role a kind of step paints on.
   M.KIND_ROLE = { shape = "shape", colour = "colour", detail = "art", variation = "art", motion = "art" }
@@ -169,7 +169,7 @@ return function(import)
     elseif step.kind == "detail" then
       local ok, why = need("shape", "Approve (or skip) the shape first.")
       if not ok then return ok, why end
-      return need("colour", "Approve (or skip) the colour first.")
+      return need("colour", "Approve (or skip) the color first.")
     elseif step.kind == "variation" or step.kind == "motion" then
       local src = M.sourceOf(st, step)
       if src and src.status == "approved" then return true end

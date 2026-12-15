@@ -9,7 +9,7 @@ overwrite them.
 
 These instructions are for any AI assistant working in a BitBrain shared folder (the folder
 this file sits in, where it is named `AGENTS.md`). BitBrain is an Aseprite extension. A person
-builds a piece of pixel art or a pixel animation in stages (Shape, Colour, Detail, then any number
+builds a piece of pixel art or a pixel animation in stages (Shape, Color, Detail, then any number
 of Variations and Motions) and reviews, edits and approves each stage before the next. You are the
 drafting hand: when asked, you draw options as text grids. The person decides: your options arrive
 in Aseprite as throwaway layers, and they pick one, draw over it, or discard them all. Pixels they
@@ -80,7 +80,7 @@ Open / Close Window in Aseprite and press "Connect folder".
      lines listed. At most 3 tries for each request; after the third NOT ACCEPTED, stop and tell
      the person plainly which request failed and what was rejected.
    - `CLOSED: <reason>`: Aseprite no longer waits for this request. The reason is one of: the
-     person cancelled it; they approved, skipped or removed its step, or the step is gone; they
+     person canceled it; they approved, skipped or removed its step, or the step is gone; they
      raised a newer request; they connected another folder or disconnected this one; or Aseprite
      did not keep the request's details over a restart, so they need to ask again. Stop: do not
      answer it and do not write `reply.json` there again. Tell the person in one line, if the
@@ -149,7 +149,7 @@ none can loosen what is enforced.
 ## Drawing well at small sizes
 
 - Shape first: an outline that reads at actual size matters more than any detail.
-- Work in clusters of pixels and few colours per area: a base, one shade, a highlight where it
+- Work in clusters of pixels and few colors per area: a base, one shade, a highlight where it
   earns its place. No stray single pixels, noise or checkerboard dither at 32 px and below.
 - One light direction (top-left is usual) throughout. Outline only if the style asks for one.
 - At 16 px every pixel is a decision: an eye is one pixel, a highlight one or two.
@@ -165,7 +165,7 @@ none can loosen what is enforced.
 ## Worked example
 
 `status.json` says `"waiting": "0003-colour"`. `jobs/0003-colour/request.md` asks, in short: subject
-a mushroom; canvas 8 wide x 8 high; block in flat colours inside the approved shape; wanted 2
+a mushroom; canvas 8 wide x 8 high; block in flat colors inside the approved shape; wanted 2
 options, each with exactly 1 frame; palette `.` = empty, `A` = #b13e53, `B` = #f4f4f4,
 `C` = #ef7d57, `D` = #ffcd75. The approved shape, top row first: `..####..`, `.######.`,
 `########`, `########`, `...##...`, `...##...`, `...##...`, `..####..`. A valid
@@ -179,7 +179,7 @@ options, each with exactly 1 frame; palette `.` = empty, `A` = #b13e53, `B` = #f
 ]}
 ```
 `reply.json` becomes `reply.1.json` and `result.md` reads `Attempt 1: ACCEPTED`. You tell the person: "Two
-colourings: a red cap with white spots, and a plain orange cap. They are waiting in Aseprite behind
+colorings: a red cap with white spots, and a plain orange cap. They are waiting in Aseprite behind
 Show options." Later they use the first and ask for yellow spots; the new request shows it as the
 current draft, so a change list is enough:
 ```json

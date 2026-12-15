@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Aseprite-1.3.14%2B-d77bba?style=flat-square" alt="Aseprite 1.3.14 or later">
   <img src="https://img.shields.io/badge/API%20key-not%20needed-37946e?style=flat-square" alt="No API key needed">
   <a href="https://github.com/Alexdlc5/bitbrain/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Alexdlc5/bitbrain/ci.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3f3f74?style=flat-square" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3f3f74?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -25,8 +25,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/showcase.gif" width="840" alt="A goblin in four steps: a black silhouette, flat colours, shading and detail, then a six-frame run playing."><br>
-  <sub>32 by 32 pixels, in four requests. Claude Code drafted every step through BitBrain; the shape, colours and detail were chosen and approved in Aseprite.</sub>
+  <img src="docs/media/showcase.gif" width="840" alt="A goblin in four steps: a black silhouette, flat colors, shading and detail, then a six-frame run playing."><br>
+  <sub>32 by 32 pixels, in four requests. Claude Code drafted every step through BitBrain; the shape, colors and detail were chosen and approved in Aseprite.</sub>
 </p>
 
 BitBrain is an [Aseprite](https://www.aseprite.org/) extension for illustrators, designers and
@@ -51,8 +51,9 @@ BitBrain enforces these itself, whatever an assistant sends back.
 - Any AI assistant that can read and write files in a folder (Claude Code, Codex, Gemini CLI,
   Cursor and others), or any chat assistant at all, by copy and paste.
 
-Nothing else. BitBrain has no network code and never asks for a key: your assistant does the
-drawing, and the two meet in one ordinary folder on your computer.
+Nothing else. BitBrain never needs a key: your assistant does the drawing, and the two meet in one
+ordinary folder on your computer. If you would rather not keep an assistant open, you can give
+BitBrain one API key instead. That is optional, and the last row below.
 
 <p align="center"><img src="docs/brand/divider.png" width="800" alt=""></p>
 
@@ -60,24 +61,24 @@ drawing, and the two meet in one ordinary folder on your computer.
 
 ### 1. Install the extension
 
-Download `bitbrain-0.3.0.aseprite-extension` from the
+Download `bitbrain-0.4.0.aseprite-extension` from the
 [Releases page](https://github.com/Alexdlc5/bitbrain/releases). In Aseprite choose
 Edit > Preferences > Extensions > Add Extension and pick the file. The window then opens from
 Sprite > BitBrain > Open / Close Window.
 
 ### 2. Connect the folder
 
-Press "Connect folder". Aseprite asks twice, once to write and once to read. Each time tick
-"Don't show this specific alert again for this script", then allow it. Never tick
+Press "Connect folder". Aseprite asks twice, once to write and once to read. Each time check
+"Don't show this specific alert again for this script", then allow it. Never check
 "Give full trust to this script": BitBrain does not need it.
 
 <p align="center">
-  <img src="docs/media/connect.gif" width="968" alt="Connecting the folder: press Connect folder, tick the box and allow, twice.">
+  <img src="docs/media/connect.gif" width="968" alt="Connecting the folder: press Connect folder, check the box and allow, twice.">
 </p>
 
 The prompt names one small file, `bb/files.lua`. It is the only file in the extension that touches
 your disk, it refuses to write outside the shared folder, and it is short enough to
-[read before you tick the box](extension/bb/files.lua). The
+[read before you check the box](extension/bb/files.lua). The
 [setup guide](docs/SETUP.md#what-the-permission-covers) says exactly what the permission covers.
 
 ### 3. Bring your assistant
@@ -86,7 +87,8 @@ your disk, it refuses to write outside the shared folder, and it is short enough
 |---|---|
 | **Claude Code or the Claude desktop app** | Run `/plugin marketplace add Alexdlc5/bitbrain`, then `/plugin install bitbrain@bitbrain`. After that say "answer Aseprite", "draw me a paper lantern" or "keep watching", or type `/bitbrain:draw`. |
 | **Another coding agent** (Codex, Gemini CLI, Cursor, Copilot and others) | Open it in the shared folder (More... > "Folder and help" in the BitBrain window shows where it is; usually `BitBrain` in your home folder) and say "answer the BitBrain request". The folder's `AGENTS.md` (or `BITBRAIN-PLAYBOOK.md`, if you edited `AGENTS.md` yourself) has everything it needs; many agents read that file by themselves, and you can always tell yours to read it first. To have it set itself up properly, open this repository in it and say: *"Read AGENTS.md and docs/PORTING.md, then set BitBrain up for you."* |
-| **Any chat window** | No setup. Press "Ask for options", then More... > "Copy request (for a chat window)". Paste it into the chat, copy the whole answer, then More... > "Paste reply (from a chat window)". |
+| **Any chat window** (ChatGPT, Gemini, Claude.ai and others) | Choose More... > "Assistant" > "A chat window" once. From then on "Ask for options" copies the request for you: paste it into the chat, copy the whole answer, press "Paste reply". The options appear at once. |
+| **One API key** (optional) | Choose More... > "Assistant" > "An AI service, with my API key", paste the key and press OK. One [OpenRouter](https://openrouter.ai/keys) key reaches Claude, GPT, Gemini and many more: leave Model empty for Claude Opus, or type any model OpenRouter lists. Anthropic, OpenAI and Google keys work too. "Ask for options" then sends the request itself, and the options arrive on their own. |
 
 Then choose More... > "Test my assistant" and ask your assistant to answer it. When the button
 reads "Show options", press it: the practice drawing opens in a small file of its own, and you know
@@ -102,18 +104,18 @@ Say what you are making, choose a canvas size and a palette, and press "New piec
 something you already drew and press "Use my open artwork".
 
 <p align="center">
-  <img src="docs/media/workflow.gif" width="580" alt="Starting a piece and taking it through Shape, Colour and Detail: ask for options, look at them on the canvas, use one, approve.">
+  <img src="docs/media/workflow.gif" width="580" alt="Starting a piece and taking it through Shape, Color and Detail: ask for options, look at them on the canvas, use one, approve.">
 </p>
 
 <p align="center">
-  <img src="docs/media/stages.png" width="800" alt="The same piece after Shape, Colour and Detail, and as a four-frame Motion.">
+  <img src="docs/media/stages.png" width="800" alt="The same piece after Shape, Color and Detail, and as a four-frame Motion.">
 </p>
 
 | Step | What you get |
 |---|---|
 | **Shape** | one solid outline shape, no detail |
-| **Colour** | flat colour areas inside the approved shape |
-| **Detail** | shading, highlights and small features on the approved colours |
+| **Color** | flat color areas inside the approved shape |
+| **Detail** | shading, highlights and small features on the approved colors |
 | **Variation** (any number) | a new one-frame take on the finished still, in your own words |
 | **Motion** (any number) | an animation of the finished still, or of a variation, over a few frames, in your own words |
 
@@ -127,7 +129,7 @@ Every step works the same way, with one main button that changes as you go:
 4. **Draw on it** with Aseprite's own tools, as much as you like.
 5. **Approve and go on.** The step is now protected and the next one builds on it.
 
-You can also draw any step entirely yourself and approve it, and skip Shape or Colour.
+You can also draw any step entirely yourself and approve it, and skip Shape or Color.
 
 ### Your pixels are kept
 
@@ -166,7 +168,7 @@ Every request your assistant receives is a readable text file, and its wording i
   folder. Edit any of them in a text editor; your version is used from the next request. Delete a
   file to get the original back.
 - `prompts/house-style.md` holds your standing notes, added to every request: "light from the top
-  left", "never pure black", "two shades per colour at most".
+  left", "never pure black", "two shades per color at most".
 - Or direct from chat: tell your assistant "draw me three versions with a thicker handle" and it
   raises the request for the step you are on. You still choose and approve in Aseprite.
 
@@ -176,7 +178,8 @@ are enforced after the reply comes back.
 ## Not only Claude
 
 Nothing in BitBrain is tied to one company's model. The exchange is plain files:
-a request in Markdown, a reply in JSON, checked by the extension before anything is shown.
+a request in Markdown, a reply in JSON, checked by the extension before anything is shown. A chat
+window or an API key from any of the services above reaches the same request by a shorter road.
 
 If your assistant is not listed above, open this repository in it and ask it to read
 [AGENTS.md](AGENTS.md) and [docs/PORTING.md](docs/PORTING.md) and prepare BitBrain for itself. Those
@@ -187,8 +190,8 @@ model) and what it must leave alone. The contract is in [docs/PROTOCOL.md](docs/
 
 - **Canvas:** up to 64 pixels a side is recommended and 96 is the maximum. Larger grids are slow
   for an assistant to write and more likely to come back malformed.
-- **Colours:** the drawings of one step can use up to 62 colours. A larger palette works, but only
-  62 of its colours are offered to the assistant at a time, and the request says how many were left out.
+- **Colors:** the drawings of one step can use up to 62 colors. A larger palette works, but only
+  62 of its colors are offered to the assistant at a time, and the request says how many were left out.
 - **Quality depends on the assistant.** BitBrain guarantees the three rules and rejects malformed
   replies. It cannot make a weak model draw well. Small canvases and clear directions help most.
 - **One request waits at a time,** and a reply takes as long as your assistant takes.
@@ -218,11 +221,11 @@ and the end-to-end test in Aseprite's batch mode, with a temporary settings fold
 Aseprite setup is not touched. The second packs `extension/` into `dist/`. Python is used only for
 tests and tools; the extension itself is Lua and needs nothing but Aseprite.
 
-## Credits and licence
+## Credits and license
 
-BitBrain is released under the [MIT licence](LICENSE).
+BitBrain is released under the [MIT license](LICENSE).
 
-The logo uses three colours of DawnBringer 32, the palette Aseprite starts with. Text in the
+The logo uses three colors of DawnBringer 32, the palette Aseprite starts with. Text in the
 images on this page is set in the Aseprite Font by David Capello, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings show Aseprite's default
 theme.

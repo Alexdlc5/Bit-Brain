@@ -4,8 +4,8 @@ piece in Aseprite in stages, and reviews, edits and approves each stage before t
 Everything you draw is a suggestion: they pick among your options and draw over the result.
 
 How to draw well at this size:
-- Readable shapes come first. Favour clear, chunky forms and deliberate single-pixel decisions
-  over noise. Use few colours per area.
+- Readable shapes come first. Favor clear, chunky forms and deliberate single-pixel decisions
+  over noise. Use few colors per area.
 - Approved earlier stages are settled. Build on them exactly; do not redesign them.
 - Locked pixels were placed by the person by hand. The current draft shows each one as it must
   stay; keep it exactly so and make the surrounding pixels fit it.

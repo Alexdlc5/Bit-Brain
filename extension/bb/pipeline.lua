@@ -49,9 +49,9 @@ return function(import)
   end
 
   -- Another step on the same layer that owns one of these frames, if any, and
-  -- whether it is one whose tag is gone. A tag dragged over a neighbour's
+  -- whether it is one whose tag is gone. A tag dragged over a neighbor's
   -- frames would let one step write over the other (an approved still, say).
-  -- A neighbour without a tag has frames nobody can name any more, so they
+  -- A neighbor without a tag has frames nobody can name any more, so they
   -- could be any of these: every action refuses until the tag is back.
   local function overlapping(spr, st, step, frames)
     local mine = {}
@@ -258,7 +258,7 @@ return function(import)
   local function startable(spr)
     if not spr then return nil, "Open or create a file first." end
     if spr.colorMode ~= ColorMode.RGB then
-      return nil, "BitBrain works in RGB colour. Use Sprite > Color Mode > RGB Color first."
+      return nil, "BitBrain works in RGB color. Use Sprite > Color Mode > RGB Color first."
     end
     if spr.width > P.MAX_SIDE or spr.height > P.MAX_SIDE then
       return nil, "BitBrain works on canvases up to " .. P.MAX_SIDE .. " pixels a side. This one is "
@@ -304,9 +304,9 @@ return function(import)
     if art:isEmpty() then
       return nil, "There is nothing visible on the first frame to use. Show the layers you want and try again."
     end
-    local colours = Canvas.distinctColours({ art })
+    local colours = Canvas.distinctColors({ art })
     if #colours > G.MAX_COLOURS then
-      return nil, "This artwork uses " .. #colours .. " colours and BitBrain can work with up to "
+      return nil, "This artwork uses " .. #colours .. " colors and BitBrain can work with up to "
         .. G.MAX_COLOURS .. ". Reduce them first (Sprite > Color Mode > Indexed with a smaller palette, "
         .. "then back to RGB Color) and try again."
     end
@@ -314,7 +314,7 @@ return function(import)
     txn(spr, "Use my open artwork", function()
       local originals = {}
       for _, layer in ipairs(spr.layers) do originals[#originals + 1] = layer end
-      Canvas.addColours(spr, colours)
+      Canvas.addColors(spr, colours)
       Canvas.ensureLayers(spr)
       tagStill(spr, st)
       for _, layer in ipairs(originals) do layer.isVisible = false end
@@ -429,9 +429,9 @@ return function(import)
     return true
   end
 
-  -- Drawings travel as RGB colours. A file that was switched to another colour
+  -- Drawings travel as RGB colors. A file that was switched to another color
   -- mode after the piece was started is left alone until it is switched back.
-  P.NOT_RGB = "This file is no longer in RGB colour. Use Sprite > Color Mode > RGB Color to carry on."
+  P.NOT_RGB = "This file is no longer in RGB color. Use Sprite > Color Mode > RGB Color to carry on."
 
   local function inRgb(spr)
     if spr.colorMode == ColorMode.RGB then return true end
@@ -444,12 +444,12 @@ return function(import)
   end
 
   -- The symbols a request is written in: the sprite's palette in its own
-  -- order, plus any colour the pictures being sent use that it lacks. When
-  -- that is more than there are symbols, colours in use win over spare ones.
-  -- Returns the palette, how many colours in use found no place, and how many
-  -- of the sprite's palette colours were left out.
+  -- order, plus any color the pictures being sent use that it lacks. When
+  -- that is more than there are symbols, colors in use win over spare ones.
+  -- Returns the palette, how many colors in use found no place, and how many
+  -- of the sprite's palette colors were left out.
   local function requestPalette(spr, images)
-    local used, inUse = Canvas.distinctColours(images), {}
+    local used, inUse = Canvas.distinctColors(images), {}
     for _, hex in ipairs(used) do inUse[hex] = true end
     local spare, list, leftOut = G.MAX_COLOURS - #used, {}, 0
     for _, hex in ipairs(Canvas.palette(spr)) do
@@ -471,7 +471,7 @@ return function(import)
   -- becomes request.json (the id and protocol number are added when it is
   -- posted). Reads the sprite; never changes it.
   -- opts: note, count (1 to 4), onlySelection (limit changes to the selection)
-  -- req.palette_left_out says how many of the sprite's palette colours had no
+  -- req.palette_left_out says how many of the sprite's palette colors had no
   -- symbol to spare and so cannot be drawn with in this request. req.fps and
   -- req.loop say how a motion plays (false for every other step). req.earlier
   -- is how many requests this step had since its draft last changed hands
@@ -505,10 +505,10 @@ return function(import)
     local sent = { reference }
     for _, img in ipairs(current) do sent[#sent + 1] = img end
     local pal, dropped, leftOut = requestPalette(spr, sent)
-    if #pal.list == 0 then return nil, "The palette is empty. Add some colours to it first." end
+    if #pal.list == 0 then return nil, "The palette is empty. Add some colors to it first." end
     if dropped > 0 then
-      return nil, "This step uses more than " .. G.MAX_COLOURS .. " colours, which is more than a request can "
-        .. "describe. Reduce the colours in the drawing and try again."
+      return nil, "This step uses more than " .. G.MAX_COLOURS .. " colors, which is more than a request can "
+        .. "describe. Reduce the colors in the drawing and try again."
     end
 
     local shapeStage = step.kind == "shape"
@@ -569,7 +569,7 @@ return function(import)
   end
 
   -- The symbols the reply is read with, from the file too where it has them,
-  -- so a request.json rewritten in the shared folder cannot change the colours.
+  -- so a request.json rewritten in the shared folder cannot change the colors.
   local function paletteOf(step, req)
     if type(step.job) == "string" and step.job == req.id and type(step.palette) == "table" then
       return step.palette
@@ -623,7 +623,7 @@ return function(import)
     local only = onlyMask(step, req, w, h)
     -- Recomputed now, so anything drawn while waiting is protected too.
     local masks, locked, current = P.locks(spr, step)
-    -- A see-through pixel keeps its own value where the option kept its colour.
+    -- A see-through pixel keeps its own value where the option kept its color.
     local unchanged = function(px, got)
       local colour = pal.bySym[G.nearest(pal, px)]
       return colour ~= nil and colour == got
@@ -812,8 +812,8 @@ return function(import)
       -- The still's lower layers are locked against stray strokes. The artwork
       -- layer is shared by every later step, so it stays editable.
       if step.kind == "shape" or step.kind == "colour" then work.isEditable = false end
-      -- Detail starts from the approved flat colours, so nothing is redrawn.
-      -- A copy the person has not drawn on yet is replaced by the new colours.
+      -- Detail starts from the approved flat colors, so nothing is redrawn.
+      -- A copy the person has not drawn on yet is replaced by the new colors.
       -- Only where Detail's own frame is, and no other step can claim it.
       if step.kind == "colour" then
         local detail = State.step(st, "detail")
@@ -835,7 +835,7 @@ return function(import)
 
   function P.skip(spr, st, step)
     if step.kind ~= "shape" and step.kind ~= "colour" then
-      return nil, "Only the shape and colour steps can be skipped. To leave this step as it stands, approve it."
+      return nil, "Only the shape and color steps can be skipped. To leave this step as it stands, approve it."
     end
     if step.status == "approved" then return nil, "This step is approved. Reopen it first." end
     if step.status == "skipped" then return nil, "This step is already skipped." end
@@ -944,7 +944,7 @@ return function(import)
       Canvas.ensureLayers(spr)
       local work = Canvas.workLayer(spr, step)
       for _, f in ipairs(frames) do Canvas.write(spr, work, f, remembered(spr, "approved", step, f)) end
-      -- A layer made again comes unlocked; approved shape and colour are locked.
+      -- A layer made again comes unlocked; approved shape and color are locked.
       if step.kind == "shape" or step.kind == "colour" then work.isEditable = false end
     end)
     return true
@@ -1120,11 +1120,11 @@ return function(import)
       return nil, "Remove '" .. State.title(built) .. "' first: it is built from this step."
     end
     -- Its own lost tag still lets the step go (no frame is deleted then). A tag
-    -- over another step's frames, or a neighbour whose tag is lost, does not.
+    -- over another step's frames, or a neighbor whose tag is lost, does not.
     local frames, why = frameList(spr, step)
     if not frames and Canvas.frames(spr, step) then return nil, why end
     -- Deleting a frame deletes it on every layer. frameList only looks at this
-    -- step's own layer, so a frame that also holds approved shape or colour
+    -- step's own layer, so a frame that also holds approved shape or color
     -- (the still's tag moved, this tag stretched over the old still) is
     -- refused here, whatever the tags say now. So is a frame a reopened step
     -- marked as its own: its draft there is the person's work.

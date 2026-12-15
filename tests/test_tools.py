@@ -370,7 +370,7 @@ class ValidatorTests(unittest.TestCase):
 
 class FakeAssistantDrawingTests(unittest.TestCase):
     def pieces(self, width=16, height=16):
-        """A shape, flat colours and detailed artwork, each made from the one before."""
+        """A shape, flat colors and detailed artwork, each made from the one before."""
         shape = drawn(make_request("shape", width, height))[1]["options"][0]["frames"][0]
         flat = drawn(make_request("colour", width, height, shape=shape))[1]["options"][0]["frames"][0]
         art = drawn(make_request("detail", width, height, shape=shape,
@@ -412,7 +412,7 @@ class FakeAssistantDrawingTests(unittest.TestCase):
                         for frame in option["frames"]:
                             self.assertIsInstance(frame, list)
 
-    def test_a_request_without_colours_still_gets_a_valid_reply(self):
+    def test_a_request_without_colors_still_gets_a_valid_reply(self):
         for stage in ("shape", "colour", "detail", "variation", "motion", "practice"):
             with self.subTest(stage):
                 drawn(make_request(stage, palette=[]))
@@ -424,7 +424,7 @@ class FakeAssistantDrawingTests(unittest.TestCase):
         for rows in frames:
             self.assertEqual(set("".join(rows)), {"#", "."})
 
-    def test_colour_covers_exactly_the_approved_shape(self):
+    def test_color_covers_exactly_the_approved_shape(self):
         shape, _, _ = self.pieces()
         _, result = drawn(make_request("colour", options=4, shape=shape))
         for option in result["options"]:
@@ -651,7 +651,7 @@ class Extension(threading.Thread):
 
     def status(self):
         write(self.path("status.json"), json.dumps({
-            "protocol": 1, "app": "BitBrain", "version": "0.3.0", "waiting": self.waiting or False,
+            "protocol": 1, "app": "BitBrain", "version": "0.4.0", "waiting": self.waiting or False,
             "request": "jobs/%s/request.md" % self.waiting if self.waiting else False,
             "updated": time.strftime("%Y-%m-%dT%H:%M:%S")}))
 
@@ -667,7 +667,7 @@ class Extension(threading.Thread):
 
     def cancel(self):
         write(self.path("jobs", self.waiting, "result.md"),
-              "CLOSED: the person cancelled this request. Do not answer it.\n")
+              "CLOSED: the person canceled this request. Do not answer it.\n")
         self.waiting = None
         self.status()
 
@@ -867,7 +867,7 @@ class ExchangeTests(TempFolderCase):
         self.assertIn("Nobody took ask.json", done.stdout)
         self.assertFalse(os.path.exists(os.path.join(self.root, "ask.json")))
 
-    def test_a_request_cancelled_while_the_reply_waits_is_noticed(self):
+    def test_a_request_canceled_while_the_reply_waits_is_noticed(self):
         extension = self.extension(make_request("shape"), take=False)
         self.until(lambda: extension.waiting)
         reply_path = os.path.join(self.root, "jobs", "0001-shape", "reply.json")
@@ -878,7 +878,7 @@ class ExchangeTests(TempFolderCase):
             fake_assistant.answer(self.root, "0001-shape", timeout=20, say=lambda line: None)
         canceller.join(10)
         self.assertEqual(str(caught.exception), (
-            "Request 0001-shape is no longer waiting. CLOSED: the person cancelled this request. "
+            "Request 0001-shape is no longer waiting. CLOSED: the person canceled this request. "
             "Do not answer it. Nothing will read the reply."))
 
     def test_a_job_that_is_not_the_waiting_one_is_not_answered(self):
@@ -992,9 +992,9 @@ class DocumentTests(unittest.TestCase):
                          os.path.join("plugins", "bitbrain", "skills", "draw", "SKILL.md")]:
             text = flat(read_text(document))
             with self.subTest(document=document):
-                self.assertNotIn("cancelled or replaced the request", text)
+                self.assertNotIn("canceled or replaced the request", text)
                 closed = text.split("`CLOSED")[1][:600]
-                for words in ["cancelled", "approved, skipped or removed", "newer request", "disconnected",
+                for words in ["canceled", "approved, skipped or removed", "newer request", "disconnected",
                               "Stop: do not answer it"]:
                     self.assertIn(words, closed)
 
@@ -1061,7 +1061,7 @@ class DocumentTests(unittest.TestCase):
     def test_a_licence_credit_is_the_only_exception_to_no_personal_names(self):
         agents = flat(read_text("AGENTS.md"))
         self.assertIn("No personal names, email addresses or machine-specific paths anywhere in the repository, "
-                      "except the credit a licence requires (see README.md, Credits).", agents)
+                      "except the credit a license requires (see README.md, Credits).", agents)
         self.assertRegex(read_text("README.md"), r"(?m)^## Credits")
 
     def test_prompts_job_ids_and_the_selection_after_a_crash_are_described_as_they_are(self):

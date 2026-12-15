@@ -1,6 +1,6 @@
 -- Text grids: the form in which artwork travels between Aseprite and the
 -- drawing assistant. One symbol is one pixel: "." is empty, a palette symbol is
--- a colour, and "#" marks a pixel in a mask (and "filled" in the shape stage).
+-- a color, and "#" marks a pixel in a mask (and "filled" in the shape stage).
 -- This file turns images into grids and back, and reads and judges replies.
 -- It touches nothing in Aseprite except Image, pixelColor and json.decode.
 --
@@ -51,7 +51,7 @@
 --  - Lengths are counted in characters, not bytes, so a stray non-ASCII symbol
 --    is a bad-symbol and does not throw the row length off.
 --  - Allowed symbols are "." and the request's palette symbols; in the shape
---    stage also "#". A shape-stage result is normalised: every symbol other
+--    stage also "#". A shape-stage result is normalized: every symbol other
 --    than "." becomes "#".
 --  - "current" as a base, and "keep", never fail: a frame with no draft counts
 --    as all empty.
@@ -79,7 +79,7 @@ return function(import)
   local EMPTY, FILLED = ".", "#"
   local MAX_ERRORS, MAX_OPTIONS, MAX_LABEL = 30, 4, 60
   local GROUP = 8
-  local MARK = pc.rgba(255, 0, 220, 255) -- any opaque colour would do for a mask
+  local MARK = pc.rgba(255, 0, 220, 255) -- any opaque color would do for a mask
   local SPACE = "[ \t\r\n\v\f]"
 
   -- Palettes ------------------------------------------------------------------
@@ -106,11 +106,11 @@ return function(import)
     local px = pc.rgba(r, g, b, 255)
     pal.list[#pal.list + 1] = { sym = sym, hex = string.format("#%02x%02x%02x", r, g, b), px = px }
     pal.bySym[sym] = px
-    -- The first symbol given to a colour is the one images are read back with.
+    -- The first symbol given to a color is the one images are read back with.
     if not pal.byPx[px] then pal.byPx[px] = sym end
   end
 
-  -- A translucent pixel is treated as its colour at full strength: the grids
+  -- A translucent pixel is treated as its color at full strength: the grids
   -- have no way to say "half there".
   local function solid(px)
     if pc.rgbaA(px) == 255 then return px end
@@ -118,7 +118,7 @@ return function(import)
   end
 
   -- From a list of "#rrggbb" strings, in order. Repeats and anything that is
-  -- not a colour are skipped; colours past the 62nd have no symbol to take.
+  -- not a color are skipped; colors past the 62nd have no symbol to take.
   function G.palette(hexList)
     local pal = newPalette()
     for _, hex in ipairs(hexList or {}) do
@@ -150,9 +150,9 @@ return function(import)
     return out
   end
 
-  -- Gives a symbol to every colour used in `images` (RGB images) that the
-  -- palette lacks. Returns how many colours were added and how many distinct
-  -- colours were left out because all 62 symbols are taken.
+  -- Gives a symbol to every color used in `images` (RGB images) that the
+  -- palette lacks. Returns how many colors were added and how many distinct
+  -- colors were left out because all 62 symbols are taken.
   function G.extend(pal, images)
     if type(images) ~= "table" then images = { images } end
     local added, dropped, left = 0, 0, {}
@@ -178,7 +178,7 @@ return function(import)
     return added, dropped
   end
 
-  -- The symbol of the palette colour closest to `px`; the earlier colour wins
+  -- The symbol of the palette color closest to `px`; the earlier color wins
   -- a tie. An empty pixel, or an empty palette, gives ".".
   function G.nearest(pal, px)
     if pc.rgbaA(px) == 0 then return EMPTY end
@@ -218,21 +218,21 @@ return function(import)
     return rows
   end
 
-  local function draw(rows, w, h, colourOf)
+  local function draw(rows, w, h, colorOf)
     local img = Image(w, h, ColorMode.RGB)
     if type(rows) ~= "table" then return img end
     for y = 1, math.min(h, #rows) do
       local row = strip(rows[y])
       for x = 1, math.min(w, #row) do
-        local px = colourOf(row:sub(x, x))
+        local px = colorOf(row:sub(x, x))
         if px then img:drawPixel(x - 1, y - 1, px) end
       end
     end
     return img
   end
 
-  -- Palette symbols, "." where the image is empty. A colour the palette lacks
-  -- is written as its nearest palette colour.
+  -- Palette symbols, "." where the image is empty. A color the palette lacks
+  -- is written as its nearest palette color.
   function G.rows(img, pal)
     return read(img, function(px) return G.nearest(pal, px) end)
   end
@@ -249,7 +249,7 @@ return function(import)
     return true
   end
 
-  -- "#" has no colour of its own: it is drawn with `fillPx` when one is given
+  -- "#" has no color of its own: it is drawn with `fillPx` when one is given
   -- (the shape stage) and left empty otherwise.
   function G.image(rows, pal, w, h, fillPx)
     return draw(rows, w, h, function(sym)

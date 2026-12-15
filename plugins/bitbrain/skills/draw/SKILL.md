@@ -35,7 +35,7 @@ installed version expects.
 
 If the folder or its `AGENTS.md` is missing, the person has not connected the folder in Aseprite
 yet. Tell them: "In Aseprite, choose Sprite > BitBrain > Open / Close Window, check the folder shown
-and press Connect folder. Aseprite will ask twice, once to write and once to read; each time tick 'Don't show this
+and press Connect folder. Aseprite will ask twice, once to write and once to read; each time check 'Don't show this
 specific alert again for this script', then allow it." Then stop until they have done it. Do not
 create the folder or any file in it yourself.
 
@@ -74,7 +74,7 @@ All paths are relative to the shared folder.
   you drew and that the options are waiting in Aseprite behind the "Show options" button.
   `NOT ACCEPTED`: fix exactly what it lists and write `reply.json` again, at most 3 tries for each
   request, then tell the person plainly what failed. `CLOSED: <reason>`: Aseprite no longer waits
-  for this request (the person cancelled it; approved, skipped or removed its step, or the step is
+  for this request (the person canceled it; approved, skipped or removed its step, or the step is
   gone; raised a newer request; or changed or disconnected the folder; or Aseprite did not keep
   the request over a restart, so the person needs to ask again). Stop: do not answer it and do not write `reply.json` there again.
 - To raise a request from chat when nothing is waiting, write `ask.json`:

@@ -248,7 +248,7 @@ local function empty(px)
   return pc.rgbaA(px) == 0
 end
 
--- The person draws: pixels = { {x, y, colour or 0 to erase}, ... }.
+-- The person draws: pixels = { {x, y, color or 0 to erase}, ... }.
 local function draw(spr, layer, frame, pixels)
   app.sprite = spr
   app.transaction("Hand edit", function()
@@ -376,7 +376,7 @@ end
 section("names", function()
   eq("names: where the piece is stored, and its version", { S.KEY, S.VERSION }, { "bitbrain/bitbrain", 2 })
   eq("names: step titles", S.KIND_TITLE,
-    { shape = "Shape", colour = "Colour", detail = "Detail", variation = "Variation", motion = "Motion" })
+    { shape = "Shape", colour = "Color", detail = "Detail", variation = "Variation", motion = "Motion" })
   eq("names: the layer each kind of step paints on", S.KIND_ROLE,
     { shape = "shape", colour = "colour", detail = "art", variation = "art", motion = "art" })
   eq("names: the limits of a grid", { G.SYMBOLS, G.MAX_SIDE, G.MAX_COLOURS, G.groups(32), P.MAX_SIDE, P.RECOMMENDED_SIDE },
@@ -412,7 +412,7 @@ section("connect", function()
   local updated = status.updated
   status.updated = nil
   eq("connect: status.json says nothing is waiting", status,
-    { protocol = 1, app = "BitBrain", version = "0.3.0", waiting = false, request = false,
+    { protocol = 1, app = "BitBrain", version = "0.4.0", waiting = false, request = false,
       playbook = "AGENTS.md", agents_kept = false })
   check("connect: status.json carries a timestamp in UTC, marked with Z",
     type(updated) == "string" and updated:match("^%d%d%d%d%-%d%d%-%d%dT%d%d:%d%d:%d%dZ$") ~= nil, updated)
@@ -454,13 +454,13 @@ section("still", function()
     names[#names + 1] = layer and layer.name or "(missing)"
   end
   eq("start: the layers are there under their names", names,
-    { "BitBrain", "1 Shape", "2 Colour", "3 Artwork" })
+    { "BitBrain", "1 Shape", "2 Color", "3 Artwork" })
   check("start: there is no options group until options arrive", C.layer(main, "candidates") == nil)
   eq("start: the still owns frame 1 through its tag", C.frames(main, S.step(st, "shape")), { 1 })
-  check("start: colour and detail wait for the shape",
+  check("start: color and detail wait for the shape",
     S.available(st, S.step(st, "colour")) == false and S.available(st, S.step(st, "detail")) == false)
 
-  local shapeLayer, colourLayer, art = C.layer(main, "shape"), C.layer(main, "colour"), C.layer(main, "art")
+  local shapeLayer, colorLayer, art = C.layer(main, "shape"), C.layer(main, "colour"), C.layer(main, "art")
 
   -- Shape, first pass: no draft yet.
   local before = main.properties(S.KEY).state
@@ -488,7 +488,7 @@ section("still", function()
   }) do
     check("shape: request.md has '" .. text .. "'", has(md, text))
   end
-  check("shape: request.md lists no colours in the shape stage", not has(md, "`A` = " .. HEX[1]))
+  check("shape: request.md lists no colors in the shape stage", not has(md, "`A` = " .. HEX[1]))
   check("shape: request.md offers no change list when there is nothing to change",
     not has(md, '"from"') and not has(md, '"keep"'))
   local status = readJson(inRoot("status.json"))
@@ -551,7 +551,7 @@ section("still", function()
   eq("shape: option 1 is the one shown", visibleOptions(main, "shape"), { 1 })
   check("shape: the working layer is untouched until an option is used", C.read(main, shapeLayer, 1):isEmpty())
   eq("shape: option 1 is the picture that was sent", maskOf(main, options[1], 1), box(4, 3, 11, 12, "#"))
-  check("shape: the shape is drawn with the darkest palette colour", pixel(main, options[1], 1, 4, 3) == DARK)
+  check("shape: the shape is drawn with the darkest palette color", pixel(main, options[1], 1, 4, 3) == DARK)
   step, st = stepOf(main, "shape")
   eq("shape: the step records its options", step.options, { n = 3, labels = { "round and squat", "option 2",
     held.options[3].label } })
@@ -636,11 +636,11 @@ section("still", function()
   check("locks: the locks survive using an option, and the late stroke joins them", locks(main, "shape") == 4,
     locks(main, "shape"))
   eq("locks: the draft is the option with every hand edit in it", maskOf(main, shapeLayer, 1), SHAPE)
-  check("locks: the late stroke kept its colour", pixel(main, shapeLayer, 1, 0, 15) == HAND)
+  check("locks: the late stroke kept its color", pixel(main, shapeLayer, 1, 0, 15) == HAND)
 
   -- Approve the shape.
   local ok, nextStep = approve(main, "shape")
-  check("approve: the shape is approved and colour is next", ok == true and type(nextStep) == "table"
+  check("approve: the shape is approved and color is next", ok == true and type(nextStep) == "table"
     and nextStep.id == "colour", nextStep)
   step, st = stepOf(main, "shape")
   eq("approve: the piece moved on", { step.status, st.active }, { "approved", "colour" })
@@ -649,13 +649,13 @@ section("still", function()
   check("approve: no request can be raised for an approved step", again2 == nil and type(refusal2) == "string", refusal2)
   eq("approve: approved work matches its record", #P.integrity(main, st), 0)
 
-  -- Colour: a rejected reply first.
+  -- Color: a rejected reply first.
   local job3 = must(ask(main, "colour", { note = "warm", count = 2 }))
   request = readJson(jobFile(job3, "request.json"))
-  eq("colour: the request carries the approved shape and no draft",
+  eq("color: the request carries the approved shape and no draft",
     { request.stage, request.step, request.shape, request.current, request.reference, request.options },
     { "colour", "colour", SHAPE, { false }, false, 2 })
-  check("colour: request.md shows the approved shape", has(slurp(jobFile(job3, "request.md")), "### Approved shape"))
+  check("color: request.md shows the approved shape", has(slurp(jobFile(job3, "request.md")), "### Approved shape"))
 
   local tooLong = grid(function() return "B" end)
   tooLong[7] = tooLong[7] .. "B"
@@ -689,31 +689,31 @@ section("still", function()
   check("rejected: nothing waits after the accepted attempt",
     X.waiting() == nil and readJson(inRoot("status.json")).waiting == false)
 
-  -- Both colour options flood the whole canvas: the extension trims them to the shape.
+  -- Both color options flood the whole canvas: the extension trims them to the shape.
   summary, err = showOptions(main, "colour", job3)
   local trimmed = tonumber((summary or ""):match("(%d+) px outside the shape trimmed"))
-  check("colour: the summary says how much was trimmed", trimmed ~= nil and trimmed > 0, summary or err)
+  check("color: the summary says how much was trimmed", trimmed ~= nil and trimmed > 0, summary or err)
   options = C.candidates(main, "colour")
-  must(options[1] and options[2], "the colour options are missing")
-  eq("colour: option 1 covers exactly the shape", rowsOf(main, options[1], 1), FLAT)
-  eq("colour: option 2 covers exactly the shape", rowsOf(main, options[2], 1),
+  must(options[1] and options[2], "the color options are missing")
+  eq("color: option 1 covers exactly the shape", rowsOf(main, options[1], 1), FLAT)
+  eq("color: option 2 covers exactly the shape", rowsOf(main, options[2], 1),
     grid(function(x, y) return symbolAt(SHAPE, x, y) == "#" and (x < 8 and "C" or "D") or "." end))
-  check("colour: the approved shape was not touched", #P.integrity(main, piece(main)) == 0)
+  check("color: the approved shape was not touched", #P.integrity(main, piece(main)) == 0)
   must(adopt(main, "colour", 1))
-  eq("colour: the option became the draft", rowsOf(main, colourLayer, 1), FLAT)
+  eq("color: the option became the draft", rowsOf(main, colorLayer, 1), FLAT)
   ok, nextStep = approve(main, "colour")
-  check("colour: approved, and detail is next", ok == true and type(nextStep) == "table" and nextStep.id == "detail",
+  check("color: approved, and detail is next", ok == true and type(nextStep) == "table" and nextStep.id == "detail",
     nextStep)
-  eq("colour: detail starts from the approved flat colours", rowsOf(main, art, 1), FLAT)
-  check("colour: the seeded colours are not counted as hand edits", locks(main, "detail") == 0, locks(main, "detail"))
-  check("colour: the colour layer is locked against stray strokes", colourLayer.isEditable == false)
+  eq("color: detail starts from the approved flat colors", rowsOf(main, art, 1), FLAT)
+  check("color: the seeded colors are not counted as hand edits", locks(main, "detail") == 0, locks(main, "detail"))
+  check("color: the color layer is locked against stray strokes", colorLayer.isEditable == false)
   step, st = stepOf(main, "detail")
-  eq("colour: detail is pending and active", { step.status, st.active }, { "pending", "detail" })
+  eq("color: detail is pending and active", { step.status, st.active }, { "pending", "detail" })
 
   -- Detail: a change list, and a full grid that goes outside the shape.
   local job4 = must(ask(main, "detail", { note = "add a highlight", count = 2 }))
   request = readJson(jobFile(job4, "request.json"))
-  eq("detail: the request carries the shape and the flat colours as the draft",
+  eq("detail: the request carries the shape and the flat colors as the draft",
     { request.stage, request.shape, request.current, request.locked, request.only, request.reference },
     { "detail", SHAPE, { FLAT }, { false }, false, false })
   local runs = { { 3, 3, "EE" }, { 3, 4, "E" }, { 0, 0, "." } }
@@ -776,7 +776,7 @@ section("still", function()
   check("detail: the detail step cannot be skipped", skipped == nil and type(whySkip) == "string", whySkip)
 end)
 
--- 3. Variation; cancelling; a reply that is not JSON; ask.json -------------------------
+-- 3. Variation; canceling; a reply that is not JSON; ask.json -------------------------
 section("variation", function()
   if not stillApproved(main) then
     print("note: the still was not finished through the files; the next sections use a hand-made one")
@@ -808,12 +808,12 @@ section("variation", function()
   local md = slurp(jobFile(jobA, "request.md")) or ""
   check("variation: request.md shows the approved artwork and the description",
     has(md, "### Approved artwork") and has(md, "wearing a tiny hat") and has(md, '"from": "reference"'))
-  check("cancel: cancelling succeeds", X.cancel() == true)
+  check("cancel: canceling succeeds", X.cancel() == true)
   eq("cancel: result.md closes the request", slurp(jobFile(jobA, "result.md")),
-    "CLOSED: the person cancelled this request. Do not answer it.\n")
+    "CLOSED: the person canceled this request. Do not answer it.\n")
   check("cancel: nothing is waiting", X.waiting() == nil and readJson(inRoot("status.json")).waiting == false)
   answer(jobA, { { label = "too late", frames = { "keep" } } })
-  eq("cancel: a reply to the cancelled request is not taken", X.poll(), {})
+  eq("cancel: a reply to the canceled request is not taken", X.poll(), {})
   check("cancel: that reply stays where it is and nothing is held",
     fs.isFile(jobFile(jobA, "reply.json")) and X.ready(jobA) == nil)
   os.remove(jobFile(jobA, "reply.json"))
@@ -919,7 +919,7 @@ section("options belong to one step", function()
   local tooFew, whyFew = P.addMotion(main, st, "too short", "detail", 1)
   local tooMany, whyMany = P.addMotion(main, st, "too long", "detail", 25)
   local wrongSource, whySource = P.addMotion(main, st, "from the flats", "colour", 4)
-  check("motion: 1 frame, 25 frames and a start from the colour step are refused",
+  check("motion: 1 frame, 25 frames and a start from the color step are refused",
     tooFew == nil and tooMany == nil and wrongSource == nil and type(whyFew) == "string"
       and type(whyMany) == "string" and type(whySource) == "string", { whyFew, whyMany, whySource })
   local mot = must(P.addMotion(main, st, "bobbing up and down", "detail", 4))
@@ -1175,7 +1175,7 @@ section("import", function()
   local st, why = P.import(spr, { subject = "a teapot", style = "" })
   must(st, why)
   st = piece(spr)
-  eq("import: shape and colour are skipped, detail is the active draft",
+  eq("import: shape and color are skipped, detail is the active draft",
     { S.step(st, "shape").status, S.step(st, "colour").status, S.step(st, "detail").status, st.active, st.brief.subject },
     { "skipped", "skipped", "draft", "detail", "a teapot" })
   local art = must(C.layer(spr, "art"), "there is no artwork layer")
@@ -1185,7 +1185,7 @@ section("import", function()
       and difference(rowsOf(spr, drawing, 1, wide), artwork) == nil and not C.read(spr, sketch, 1):isEmpty())
   local inPalette = false
   for _, hex in ipairs(C.palette(spr)) do inPalette = inPalette or hex == GREEN end
-  check("import: a colour the palette lacked was added to it", inPalette, C.palette(spr))
+  check("import: a color the palette lacked was added to it", inPalette, C.palette(spr))
   check("import: the artwork is where the step starts, not a set of locked pixels", locks(spr, "detail") == 0,
     locks(spr, "detail"))
   local skipped, whySkip = P.skip(spr, st, S.step(st, "detail"))
@@ -1202,7 +1202,7 @@ section("import", function()
   -- A request from imported artwork, answered through a chat window: copy, paste.
   local job = must(ask(spr, "detail", { note = "tidy the edges", count = 1 }))
   local request = readJson(jobFile(job, "request.json"))
-  eq("import: the request has no shape, the artwork as the draft and the added colour",
+  eq("import: the request has no shape, the artwork as the draft and the added color",
     { request.stage, request.shape, request.reference, request.current, request.palette[6] },
     { "detail", false, false, { artwork }, { "F", GREEN } })
   local folder = slashed(X.root()) .. "/jobs/" .. job
@@ -1247,7 +1247,7 @@ section("import", function()
     many:newCel(many.layers[1], 1, img, Point(0, 0))
   end)
   local refused, whyMany = P.import(many, { subject = "confetti" })
-  check("import: 63 colours are refused with the numbers in the message",
+  check("import: 63 colors are refused with the numbers in the message",
     refused == nil and has(whyMany, "63") and has(whyMany, "62") and S.load(many) == nil, whyMany)
   app.transaction("Hand edit", function()
     local img = C.read(many, many.layers[1], 1)
@@ -1255,7 +1255,7 @@ section("import", function()
     many:newCel(many.layers[1], 1, img, Point(0, 0))
   end)
   local full, whyFull = P.import(many, { subject = "confetti" })
-  check("import: 62 colours are accepted", full ~= nil, whyFull)
+  check("import: 62 colors are accepted", full ~= nil, whyFull)
   if full then
     local req, whyReq = P.request(many, full, S.step(full, "detail"), { count = 1 })
     check("import: and a request can describe all 62 of them", req ~= nil and #req.palette == 62,
@@ -1271,7 +1271,7 @@ section("import", function()
   local indexed = newSprite(HEX, ColorMode.INDEXED)
   local notRgb, whyNotRgb = P.import(indexed, { subject = "indexed" })
   local notRgbStart, whyNotRgbStart = P.start(indexed, { subject = "indexed" })
-  check("import: a file that is not in RGB colour is refused, for importing and for starting",
+  check("import: a file that is not in RGB color is refused, for importing and for starting",
     notRgb == nil and notRgbStart == nil and type(whyNotRgb) == "string" and type(whyNotRgbStart) == "string",
     { whyNotRgb, whyNotRgbStart })
   indexed:close()
@@ -1634,7 +1634,7 @@ section("window", function()
     { W, H, true, 16 })
   m = UI.model()
   eq("window: the work section, on the first step", { m.mode, m.active, m.gallery, m.motion }, { "work", "shape", false, false })
-  eq("window: the steps and where the person is", labels(), { "Shape - now", "Colour - to do", "Detail - to do" })
+  eq("window: the steps and where the person is", labels(), { "Shape - now", "Color - to do", "Detail - to do" })
   eq("window: an empty step offers to ask", faces(), { "Ask for options", "ask", true, false, false })
   entries = menu()
   check("window: More... offers what applies to an empty first step and nothing else",
@@ -1754,19 +1754,19 @@ section("window", function()
   check("window: Cancel request closes it", ok == true and UI.model().waiting == false, said)
   eq("window: the draft's buttons are back", faces(), { "Approve and go on", "approve", true, "Ask for changes", "ask" })
   check("window: the assistant is told not to answer",
-    has(slurp(jobFile(cancelled, "result.md")), "CLOSED: the person cancelled this request")
+    has(slurp(jobFile(cancelled, "result.md")), "CLOSED: the person canceled this request")
       and readJson(inRoot("status.json")).waiting == false, slurp(jobFile(cancelled, "result.md")))
   check("window: with nothing waiting or shown, cancel, show, discard and use are refused",
     UI.act("cancel") == nil and UI.act("show") == nil and UI.act("discard") == nil and UI.act("use") == nil)
 
   ok, said = UI.act("approve")
-  check("window: Approve and go on", ok == true and has(said, "Approved: Shape. Next: Colour."), said)
+  check("window: Approve and go on", ok == true and has(said, "Approved: Shape. Next: Color."), said)
   eq("window: the next step is in front", { UI.model().active, labels()[1], labels()[2] },
-    { "colour", "Shape - approved", "Colour - now" })
+    { "colour", "Shape - approved", "Color - now" })
   must(UI.act("step", { id = "shape" }))
   m = UI.model()
   check("window: an approved step is protected: the button goes on to the next step, Reopen in the menu",
-    m.active == "shape" and m.main.text == "Go to Colour" and m.main.action == "step" and m.main.args.id == "colour"
+    m.active == "shape" and m.main.text == "Go to Color" and m.main.action == "step" and m.main.args.id == "colour"
       and m.second == false and has(m.hint, "Approved and protected")
       and menu().reopen ~= nil and menu().skip == nil and menu().onlySelection == nil, m.hint)
   check("window: a step that does not exist cannot be gone to", UI.act("step", { id = "nowhere" }) == nil)
@@ -1814,7 +1814,7 @@ section("window", function()
   request = readJson(jobFile(job, "request.json"))
   eq("window: it is built as if the person had typed the note",
     { request.note, request.options, request.stage, request.shape }, { "warm reds and a cream body", 4, "colour", SHAPE_W })
-  check("window: the status line tells the person", has(m.status, "Your assistant raised a request for 'Colour'"), m.status)
+  check("window: the status line tells the person", has(m.status, "Your assistant raised a request for 'Color'"), m.status)
   eq("window: raising it from the timer changed nothing in the file", fingerprint(piece1), before)
   local pal = G.fromPairs(request.palette)
   local four = {}
@@ -1828,10 +1828,10 @@ section("window", function()
   ok, said = UI.act("use", { k = 3 })
   check("window: an option can be used by number", ok == true and faces()[1] == "Approve and go on", said)
   local FLAT_W = grid(function(x, y) return symbolAt(SHAPE_W, x, y) == "#" and "C" or "." end)
-  eq("window: the colour covers exactly the shape", rowsOf(piece1, C.layer(piece1, "colour"), 1, pal), FLAT_W)
+  eq("window: the color covers exactly the shape", rowsOf(piece1, C.layer(piece1, "colour"), 1, pal), FLAT_W)
   ok, said = UI.act("approve")
-  check("window: colour approved, on to detail", ok == true and UI.model().active == "detail", said)
-  check("window: detail starts from the flat colours, which is no draft of its own, and cannot be skipped",
+  check("window: color approved, on to detail", ok == true and UI.model().active == "detail", said)
+  check("window: detail starts from the flat colors, which is no draft of its own, and cannot be skipped",
     faces()[1] == "Ask for options" and menu().skip == nil and UI.act("skip") == nil, faces())
 
   -- Copy the request, paste the reply ---------------------------------------------------
@@ -2002,12 +2002,12 @@ section("window", function()
   check("window: Reopen this step says what may need a second look",
     ok == true and has(said, "4 later steps may need a second look"), said)
   eq("window: the steps built on it are flagged",
-    labels(), { "Shape - now", "Colour - check again", "Detail - check again",
+    labels(), { "Shape - now", "Color - check again", "Detail - check again",
                 "Variation: with a... - check again", "Motion: swaying i... - check again" })
   check("window: a step that is not approved cannot be reopened", UI.act("reopen") == nil)
   must(UI.act("step", { id = "colour" }))
   m = UI.model()
-  check("window: while the shape is open again the colour waits for it", m.main.enabled == false and has(m.hint, "shape first"),
+  check("window: while the shape is open again the color waits for it", m.main.enabled == false and has(m.hint, "shape first"),
     m.hint)
   must(UI.act("step", { id = "shape" }))
   must(UI.act("approve"))
@@ -2016,7 +2016,7 @@ section("window", function()
   check("window: a flagged step asks to be checked and approved again",
     m.main.text == "Approve and go on" and m.main.enabled == true and has(m.hint, "An earlier step was reopened"), m.hint)
   ok, said = UI.act("approve")
-  check("window: approving it again clears the flag", ok == true and labels()[2] == "Colour - approved", said)
+  check("window: approving it again clears the flag", ok == true and labels()[2] == "Color - approved", said)
 
   -- A request waiting in another file ------------------------------------------------------------
   must(UI.act("step", { id = "mot2" }))
@@ -2043,10 +2043,10 @@ section("window", function()
 
   -- Skip ------------------------------------------------------------------------------------------
   ok, said = UI.act("skip")
-  check("window: Skip this step", ok == true and has(said, "Next: Colour"), said)
+  check("window: Skip this step", ok == true and has(said, "Next: Color"), said)
   must(UI.act("skip"))
-  eq("window: shape and colour skipped, detail in front", { UI.model().active, labels()[1], labels()[2] },
-    { "detail", "Shape - skipped", "Colour - skipped" })
+  eq("window: shape and color skipped, detail in front", { UI.model().active, labels()[1], labels()[2] },
+    { "detail", "Shape - skipped", "Color - skipped" })
   check("window: detail cannot be skipped", UI.act("skip") == nil)
   must(UI.act("step", { id = "shape" }))
   m = UI.model()
@@ -2082,7 +2082,7 @@ section("window", function()
   m = UI.model()
   check("window: Use my open artwork", ok == true and m.mode == "work" and m.active == "detail", said)
   eq("window: the artwork is the detail draft", { faces()[1], faces()[4], labels()[1], labels()[2] },
-    { "Approve and go on", "Ask for changes", "Shape - skipped", "Colour - skipped" })
+    { "Approve and go on", "Ask for changes", "Shape - skipped", "Color - skipped" })
   check("window: a file that already holds a piece cannot be imported again", UI.act("import", { subject = "again" }) == nil)
 
   local indexed = Sprite(12, 12, ColorMode.INDEXED)
@@ -2093,7 +2093,7 @@ section("window", function()
     indexed:newCel(indexed.layers[1], 1, img, Point(0, 0))
   end)
   ok, said = UI.act("import", { subject = "a line" })
-  check("window: a file that is not in RGB colour is not converted without a yes",
+  check("window: a file that is not in RGB color is not converted without a yes",
     ok == nil and indexed.colorMode == ColorMode.INDEXED and has(said, "RGB"), said)
   ok, said = UI.act("import", { subject = "a line", convert = true })
   check("window: with a yes it is converted and imported",
@@ -2107,16 +2107,16 @@ section("window", function()
   indexed:close()
   own:close()
 
-  -- A piece whose file is switched out of RGB colour is left alone until it is switched back.
+  -- A piece whose file is switched out of RGB color is left alone until it is switched back.
   must(UI.act("new", { subject = "a scrap", w = 8, h = 8 }))
   local scrap = app.sprite
   app.command.ChangePixelFormat { format = "indexed" }
   ok, said = UI.act("ask", { note = "anything", count = 1 })
-  check("window: a piece that is no longer in RGB colour takes no request, and the hint says why",
+  check("window: a piece that is no longer in RGB color takes no request, and the hint says why",
     scrap.colorMode ~= ColorMode.RGB and ok == nil and said == PW.NOT_RGB and UI.model().hint == PW.NOT_RGB
       and UI.model().waiting == false, said)
   app.command.ChangePixelFormat { format = "rgb" }
-  check("window: back in RGB colour it can be asked about again",
+  check("window: back in RGB color it can be asked about again",
     scrap.colorMode == ColorMode.RGB and UI.act("ask", { note = "anything", count = 1 }) == true
       and UI.act("cancel") == true)
   scrap:close()
@@ -2205,7 +2205,7 @@ section("window", function()
   local manifest = readJson(fs.joinPath(ext, "package.json"))
   eq("plugin: package.json",
     { manifest.name, manifest.publisher, manifest.version, manifest.contributes and manifest.contributes.scripts[1].path },
-    { "bitbrain", "bitbrain", "0.3.0", "./plugin.lua" })
+    { "bitbrain", "bitbrain", "0.4.0", "./plugin.lua" })
   eq("plugin: the piece is stored under publisher/name", S.KEY, tostring(manifest.publisher) .. "/" .. tostring(manifest.name))
 end)
 
@@ -2436,7 +2436,7 @@ section("exchange", function()
 end)
 
 -- 15c. What the pipeline holds to when the timeline or the folder changes under it ---------
--- A still with Shape, Colour and Detail each drawn and approved.
+-- A still with Shape, Color and Detail each drawn and approved.
 local function fullStill()
   local spr = newSprite(HEX)
   must(P.start(spr, { subject = "a paper lantern", style = "" }))
@@ -2620,15 +2620,15 @@ section("core: keeping and restoring approved work", function()
   local changed = P.integrity(spr, st)
   eq("restore: a deleted shape layer is noticed", { #changed, changed[1] and changed[1].id }, { 1, "shape" })
   must(P.restoreApproved(spr, st, S.step(st, "shape")))
-  local shape, colourLayer, artLayer = C.layer(spr, "shape"), C.layer(spr, "colour"), C.layer(spr, "art")
-  eq("restore: the shape layer comes back below the colour and the artwork, locked",
-    { shape.stackIndex < colourLayer.stackIndex, colourLayer.stackIndex < artLayer.stackIndex, shape.isEditable,
+  local shape, colorLayer, artLayer = C.layer(spr, "shape"), C.layer(spr, "colour"), C.layer(spr, "art")
+  eq("restore: the shape layer comes back below the color and the artwork, locked",
+    { shape.stackIndex < colorLayer.stackIndex, colorLayer.stackIndex < artLayer.stackIndex, shape.isEditable,
       #P.integrity(spr, piece(spr)) },
     { true, true, false, 0 })
   P.setActive(spr, piece(spr), "detail")
   check("restore: the artwork still shows on top", C.flatten(spr, 1):getPixel(5, 5) == detailPixel)
 
-  -- Colour approved again before Detail was touched: Detail starts from the new colours.
+  -- Color approved again before Detail was touched: Detail starts from the new colors.
   spr = newSprite(HEX)
   st = must(P.start(spr, { subject = "a paper lantern", style = "" }))
   must(P.skip(spr, st, S.step(st, "shape")))
@@ -2638,7 +2638,7 @@ section("core: keeping and restoring approved work", function()
   must(P.reopen(spr, st, S.step(st, "colour")))
   paint(spr, C.layer(spr, "colour"), 1, box(3, 3, 12, 12, "D"))
   must(approve(spr, "colour"))
-  eq("colour: approving the colours again refreshes Detail's untouched copy",
+  eq("color: approving the colors again refreshes Detail's untouched copy",
     rowsOf(spr, C.layer(spr, "art"), 1), box(3, 3, 12, 12, "D"))
 end)
 
@@ -2647,14 +2647,14 @@ section("core: going on after a second approval", function()
   local st = piece(spr)
   must(P.reopen(spr, st, S.step(st, "shape")))
   local ok, nxt = approve(spr, "shape")
-  check("next: approving a reopened shape goes on to the colour flagged for a look",
+  check("next: approving a reopened shape goes on to the color flagged for a look",
     ok == true and nxt ~= nil and nxt.id == "colour", nxt)
   ok, nxt = approve(spr, "colour")
   check("next: then to the detail", ok == true and nxt ~= nil and nxt.id == "detail", nxt)
   ok, nxt = approve(spr, "detail")
   check("next: and then nothing is left", ok == true and nxt == nil, nxt)
 
-  -- A colour draft flagged when the shape was reopened, then skipped.
+  -- A color draft flagged when the shape was reopened, then skipped.
   spr = newSprite(HEX)
   st = must(P.start(spr, { subject = "a paper lantern", style = "" }))
   must(P.skip(spr, st, S.step(st, "shape")))
@@ -2665,7 +2665,7 @@ section("core: going on after a second approval", function()
     { skipped, S.step(piece(spr), "colour").stale, after and after.id }, { true, nil, "detail" })
 end)
 
-section("core: colours", function()
+section("core: colors", function()
   -- See-through pixels keep their opacity where an option leaves them alone.
   local spr = newSprite(HEX)
   local soft = pc.rgba(26, 28, 44, 96)
@@ -2680,7 +2680,7 @@ section("core: colours", function()
     { pc.rgbaA(draft) < 255, pixel(spr, option, 1, 0, 0) == draft, pc.rgbaA(pixel(spr, option, 1, 2, 0)) },
     { true, true, 255 })
 
-  -- A palette larger than a request can carry says how many colours were left out.
+  -- A palette larger than a request can carry says how many colors were left out.
   local many = {}
   for i = 1, 64 do many[i] = string.format("#%02x%02x%02x", i * 3, 100, 200) end
   spr = newSprite(many)
@@ -2688,9 +2688,9 @@ section("core: colours", function()
   local shapeReq = must(P.request(spr, st, S.step(st, "shape"), { count = 1 }))
   must(P.skip(spr, st, S.step(st, "shape")))
   st = piece(spr)
-  local colourReq = must(P.request(spr, st, S.step(st, "colour"), { count = 1 }))
-  eq("palette: 2 of 64 colours are left out, and the shape stage has none to leave",
-    { shapeReq.palette_left_out, colourReq.palette_left_out, #colourReq.palette }, { 0, 2, 62 })
+  local colorReq = must(P.request(spr, st, S.step(st, "colour"), { count = 1 }))
+  eq("palette: 2 of 64 colors are left out, and the shape stage has none to leave",
+    { shapeReq.palette_left_out, colorReq.palette_left_out, #colorReq.palette }, { 0, 2, 62 })
 end)
 
 -- Whether the options group shows; "none" when there is no such group.
@@ -2745,7 +2745,7 @@ section("core: where the options group goes", function()
   check("place: discarding the options removes the empty group", C.layer(spr, "candidates") == nil)
 
   -- The artwork layer moved into a group of the person's own inside BitBrain:
-  -- the options group goes above that group, so the colour layer cannot cover it.
+  -- the options group goes above that group, so the color layer cannot cover it.
   local spr2 = fullStill()
   local group2, art2 = C.layer(spr2, "group"), C.layer(spr2, "art")
   local sub = spr2:newGroup()
@@ -2812,13 +2812,13 @@ section("words: the request text", function()
   check("words: a first request says nothing about earlier ones",
     not has(one, "This is request") and not has(build({ earlier = 0 }), "This is request"))
 
-  -- Colours of the palette that did not fit.
-  check("words: colours left out of the palette are counted",
-    has(build({ palette_left_out = 2 }), "2 more colours in the person's palette did not fit and cannot be used "
+  -- Colors of the palette that did not fit.
+  check("words: colors left out of the palette are counted",
+    has(build({ palette_left_out = 2 }), "2 more colors in the person's palette did not fit and cannot be used "
       .. "in this request."))
-  check("words: one colour left out is one colour",
-    has(build({ palette_left_out = 1 }), "1 more colour in the person's palette did not fit"))
-  check("words: nothing is said when every colour fits, or in the shape stage",
+  check("words: one color left out is one color",
+    has(build({ palette_left_out = 1 }), "1 more color in the person's palette did not fit"))
+  check("words: nothing is said when every color fits, or in the shape stage",
     not has(one, "did not fit") and not has(build({ stage = "shape", palette_left_out = 3 }), "did not fit"))
 
   -- Locked pixels: the draft holds their values, the grid only says where.
@@ -2937,13 +2937,13 @@ section("window: following the file", function()
   must(UI.act("use", { k = 2 }))
   must(UI.act("approve"))
 
-  -- Detail as Colour left it can be approved as it is.
-  local colourLayer = C.layer(spr, "colour")
-  draw(spr, colourLayer, 1, { { 10, 10, HAND } })
+  -- Detail as Color left it can be approved as it is.
+  local colorLayer = C.layer(spr, "colour")
+  draw(spr, colorLayer, 1, { { 10, 10, HAND } })
   ok, said = UI.act("approve")
-  check("window: colour approved", ok == true and look().active == "detail", said)
+  check("window: color approved", ok == true and look().active == "detail", said)
   local m = look()
-  eq("window: Detail holding the flat colours offers to approve them as they are",
+  eq("window: Detail holding the flat colors offers to approve them as they are",
     { m.main.text, m.second and m.second.text, m.second and m.second.action }, { "Ask for options", "Approve as it is", "approve" })
   ok, said = UI.act(m.second and m.second.action or "approve")
   check("window: and that approves it", ok == true and S.load(spr).steps[3].status == "approved", said)
@@ -2991,7 +2991,7 @@ section("window: following the file", function()
   must(UI.act("reopen"))
   ok, said = UI.act("approve")
   check("window: after a second approval the next step is named as one to check again",
-    ok == true and has(said, "Next: check Colour again."), said)
+    ok == true and has(said, "Next: check Color again."), said)
   must(UI.act("approve"))
   must(UI.act("approve"))
   must(UI.act("step", { id = mot }))
@@ -3074,15 +3074,15 @@ section("window: following the file", function()
   app.sprite = spr
   eq("window: the original still waits for it", look().main.text, "Waiting for your assistant")
 
-  -- A request that waits for a file not in front can be seen and cancelled.
+  -- A request that waits for a file not in front can be seen and canceled.
   local plain = Sprite(8, 8, ColorMode.RGB)
   app.sprite = plain
   m = look()
   menu = entries()
-  check("window: with another file in front, the waiting request is named and can be cancelled",
+  check("window: with another file in front, the waiting request is named and can be canceled",
     m.mode == "start" and has(m.hint, "More... can cancel it") and menu.cancel ~= nil, { m.hint, menu })
   ok, said = UI.act("cancel")
-  check("window: cancelling it from there", ok == true and look().waiting == false, said)
+  check("window: canceling it from there", ok == true and look().waiting == false, said)
   plain:close()
   app.sprite = spr
 
@@ -3113,7 +3113,7 @@ section("window: following the file", function()
   for i = 0, 63 do big:setColor(i, Color { r = i * 4, g = 90, b = 160, a = 255 }) end
   app.transaction("Palette", function() spr:setPalette(big) end)
   ok, said = UI.act("ask", { note = "", count = 1 })
-  check("window: asking says when palette colours were left out", ok == true and has(said, "of your palette did not fit"),
+  check("window: asking says when palette colors were left out", ok == true and has(said, "of your palette did not fit"),
     said)
   must(UI.act("cancel"))
 
@@ -3166,8 +3166,8 @@ section("window: following the file", function()
   local tooOld, help = UI.testHooks.tooOld, UI.testHooks.help or {}
   check("window: an Aseprite older than 1.3.14 is refused with one sentence",
     tooOld and tooOld(Version("1.3.13")) == "BitBrain needs Aseprite 1.3.14 or newer." and tooOld(app.version) == nil)
-  check("window: the help says when Copy request and Paste reply are there",
-    has(help[2], "only while a request is waiting"), help[2])
+  check("window: the help says where a chat window or an API key is chosen",
+    has(help[2], "More... > Assistant") and has(help[2], "Paste reply"), help[2])
   local guide = UI.testHooks.guide
   check("window: the connect guide says files.lua writes only inside the shared folder",
     has(guide, "bb/files.lua, which writes only inside this folder.") and not has(guide, "settings"), guide)
@@ -3276,7 +3276,7 @@ section("exchange: restarts, older folders and the person's own files", function
   end
   local function job(dir, id, name) return fs.joinPath(dir, "jobs", id, name) end
   local REPLY = json.encode({ options = { { label = "mug", frames = { box(4, 5, 10, 12, "B") } } } })
-  local function colourRequest() return { width = W, height = H, stage = "colour", palette = PAIRS } end
+  local function colorRequest() return { width = W, height = H, stage = "colour", palette = PAIRS } end
 
   -- An accepted reply that is held is found again after a restart, however many
   -- requests came after it. A waiting request the preferences did not keep
@@ -3284,7 +3284,7 @@ section("exchange: restarts, older folders and the person's own files", function
   local kept, dir = {}, folder("restart")
   local Xa = modules(kept)
   must(Xa.connect(dir))
-  local held = must(Xa.post(colourRequest()))
+  local held = must(Xa.post(colorRequest()))
   spit(job(dir, held, "reply.json"), REPLY)
   check("kept: the reply is accepted", accepted(Xa.poll(), held, 1))
   for _ = 1, 70 do
@@ -3299,7 +3299,7 @@ section("exchange: restarts, older folders and the person's own files", function
   eq("kept: the preferences keep the selections of the 64 newest requests", entries, 64)
   local before = copy(kept)
   local crashed = newSprite(HEX)
-  local forPiece = colourRequest()
+  local forPiece = colorRequest()
   forPiece.session, forPiece.step = must(P.start(crashed, { subject = "a mug", style = "" })).session, "colour"
   local waiting = must(Xa.post(forPiece))
   before.waiting = nil
@@ -3314,11 +3314,11 @@ section("exchange: restarts, older folders and the person's own files", function
   crashed:close()
 
   -- The number of earlier requests for the step is a whole number in request.json.
-  local counted = colourRequest()
+  local counted = colorRequest()
   counted.earlier = 2
   local id = must(Xa.post(counted))
   local written = readJson(job(dir, id, "request.json"))
-  local missing = must(Xa.post(colourRequest()))
+  local missing = must(Xa.post(colorRequest()))
   eq("kept: request.json says how many requests came before for the step",
     { written.earlier, readJson(job(dir, missing, "request.json")).earlier }, { 2, 0 })
   Xa.cancel()
@@ -3467,7 +3467,7 @@ section("window: views, files and words", function()
 
   -- A view the file's own step no longer allows is dropped, and the canvas follows the window.
   must(UI.act("step", { id = "shape" }))
-  app.undo() -- the approval of Colour: the file is on Colour again
+  app.undo() -- the approval of Color: the file is on Color again
   eq("views: undoing an approval while looking elsewhere shows that step on both sides",
     { look().active, shows(spr) }, { "colour", { true, true, false } })
   app.redo()
@@ -3529,12 +3529,12 @@ section("window: views, files and words", function()
   copy:close()
   app.sprite = spr
 
-  -- Left-out palette colours and how to reach the assistant, both within the status rows.
+  -- Left-out palette colors and how to reach the assistant, both within the status rows.
   local big = Palette(64)
   for i = 0, 63 do big:setColor(i, Color { r = i * 4, g = 90, b = 160, a = 255 }) end
   app.transaction("Palette", function() spr:setPalette(big) end)
   ok, said = UI.act("ask", { note = "", count = 1 })
-  check("views: asking with palette colours left out still says how to reach the assistant",
+  check("views: asking with palette colors left out still says how to reach the assistant",
     ok == true and has(said, "of your palette did not fit") and has(said, "tell it a request is waiting")
       and rows(said) <= layout.status, said)
   must(UI.act("cancel"))
@@ -3597,7 +3597,7 @@ end)
 
 local function solid(symbol) return grid(function() return symbol end) end
 
-section("core: a neighbour's lost tag", function()
+section("core: a neighbor's lost tag", function()
   local function loseStillTag(spr, mot)
     inTransaction(spr, "Lose the still's tag", function()
       spr:deleteTag(C.tag(spr, "Still"))
@@ -3788,11 +3788,11 @@ section("integrate: the palette of a request is kept in the file", function()
   for i, pair in ipairs(req.palette) do forged.palette[i] = { pair[1], "#00ff00" } end
   must(offer(spr, var.id, forged, { solid("E") }))
   local option = must(C.candidates(spr, var.id)[1], "the option is missing")
-  eq("palette: the colours of a request the person raised come from the file, not request.json",
+  eq("palette: the colors of a request the person raised come from the file, not request.json",
     pixel(spr, option, 2, 5, 5), colour(HEX[5]))
 end)
 
-section("integrate: the window after a redo and a neighbour's lost tag", function()
+section("integrate: the window after a redo and a neighbor's lost tag", function()
   local folder = inRoot("window-integrate")
   fs.makeAllDirectories(folder)
   local imp = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)
@@ -3828,7 +3828,7 @@ section("integrate: the window after a redo and a neighbour's lost tag", functio
   -- The still's tag deleted: the motion's hint names that tag, and does not speak of an overlap.
   app.transaction("Lose the still's tag", function() spr:deleteTag(C.tag(spr, "Still")) end)
   local hint = UI.model().hint
-  check("integrate: a motion whose neighbour lost its tag says which tag is gone",
+  check("integrate: a motion whose neighbor lost its tag says which tag is gone",
     has(hint, "'Still'") and has(hint, "gone") and not has(hint, "overlaps"), hint)
   check("integrate: and it fits the hint's rows",
     #UI.testHooks.wrap(hint, UI.testHooks.layout.line) <= UI.testHooks.layout.hint, hint)
@@ -4082,7 +4082,7 @@ section("window: hidden layers, news of options and steady rows", function()
   local m = look()
   local secondOf = hooks.second or function() end
   local face = { secondOf(m) }
-  eq("steady: on an empty step the second button keeps its row, blank and greyed out",
+  eq("steady: on an empty step the second button keeps its row, blank and grayed out",
     { m.second, face }, { false, { " ", false } })
   draw(spr, C.layer(spr, "shape"), 1, { { 3, 3, DARK } })
   m = look()
@@ -4261,7 +4261,7 @@ section("integrate: a tag over another step's approved frame, in the window", fu
     tag.fromFrame = 1
   end)
   removed, why = UI.act("remove")
-  check("integrate: a refusal for a neighbour's lost tag fits the status rows",
+  check("integrate: a refusal for a neighbor's lost tag fits the status rows",
     removed == nil and has(why, "'Still'") and has(why, "Detail") and has(why, "Edit > Undo")
       and rows(why) <= layout.status, why)
   app.undo()
@@ -4272,7 +4272,7 @@ end)
 section("core: removing a step never deletes approved work on another layer", function()
   -- Detail reopened, the still's tag made again on a blank frame and a
   -- motion's tag stretched over the real still: frame 1 still holds the
-  -- approved shape and colour, which a removal would delete with the frame.
+  -- approved shape and color, which a removal would delete with the frame.
   local function stretchOverStill(spr, mot)
     inTransaction(spr, "Move the still and stretch the motion", function()
       spr:newEmptyFrame(#spr.frames + 1)
@@ -4288,7 +4288,7 @@ section("core: removing a step never deletes approved work on another layer", fu
     local mot = must(P.addMotion(spr, piece(spr), "a slow sway", "detail", 2))
     local st = piece(spr)
     must(P.reopen(spr, st, S.step(st, "detail")))
-    -- Shape and colour as approved before marks were kept.
+    -- Shape and color as approved before marks were kept.
     if unmarked then
       inTransaction(spr, "Forget the marks", function()
         for _, role in ipairs({ "shape", "colour" }) do spr:deleteLayer(C.layer(spr, "mem:approvedframes:" .. role)) end
@@ -4305,7 +4305,7 @@ section("core: removing a step never deletes approved work on another layer", fu
     local removed, why = P.removeStep(spr, st, step)
     st = piece(spr)
     local label = unmarked and " (approved before marks were kept)" or ""
-    eq("remove: refused over a frame holding approved shape and colour" .. label,
+    eq("remove: refused over a frame holding approved shape and color" .. label,
       { removed, #spr.frames, rowsOf(spr, shape, 1), rowsOf(spr, colour, 1), S.step(st, "shape").status,
         S.step(st, "colour").status, S.step(st, mot.id) ~= nil },
       { nil, before[1], before[2], before[3], "approved", "approved", true })
@@ -4441,8 +4441,8 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
     spit(fs.joinPath(dir, "status.json"), json.encode(status))
   end
 
-  -- Nothing is written outside the shared folder: no file of the extension
-  -- even names Aseprite's own settings folder.
+  -- Nothing is kept outside the shared folder: only bb/files.lua names Aseprite's
+  -- own settings folder, for the API key's passing files in bitbrain-private.
   local named = {}
   local sources = { fs.joinPath(ext, "plugin.lua") }
   for _, name in ipairs(fs.listFiles(fs.joinPath(ext, "bb"))) do
@@ -4451,7 +4451,9 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   for _, path in ipairs(sources) do
     if has(slurp(path) or "", "userConfigPath") then named[#named + 1] = path end
   end
-  check("restart: no file of the extension keeps a note in Aseprite's settings folder", #named == 0, named)
+  check("restart: no file of the extension but files.lua names Aseprite's settings folder",
+    #named == 1 and named[1]:match("files%.lua$") ~= nil
+      and has(slurp(fs.joinPath(ext, "bb", "files.lua")), '"bitbrain-private"'), named)
 
   -- After a restart the assistant made a job of its own: the newest in jobs/,
   -- numbered above every number remembered, copied from a real request.json
@@ -4476,7 +4478,7 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
     not taken(events) and Xb.waiting() == nil and statusOf(clean) == false and fs.isFile(job(clean, forged, "reply.json")),
     { events, Xb.waiting(), statusOf(clean) })
 
-  -- The answered job and the cancelled one brought back: result.md and the
+  -- The answered job and the canceled one brought back: result.md and the
   -- replies deleted, a new reply, and status.json naming the job.
   local function revive(id, label)
     for _, name in ipairs(fs.listFiles(fs.joinPath(clean, "jobs", id))) do
@@ -4566,7 +4568,7 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   -- An adapted copy of the playbook (its first line kept, the person's notes
   -- below) in their own project is theirs, and is not overwritten.
   local PLAYBOOK = slurp(fs.joinPath(ext, "assistant", "PLAYBOOK.md"))
-  local function adapt(text) return (text:gsub("\n", "\n<!-- our own notes: always use 8 colours -->\n", 1)) end
+  local function adapt(text) return (text:gsub("\n", "\n<!-- our own notes: always use 8 colors -->\n", 1)) end
   local project = place("adapted")
   spit(fs.joinPath(project, "AGENTS.md"), adapt(PLAYBOOK))
   spit(fs.joinPath(project, "CLAUDE.md"), "@AGENTS.md\n")
@@ -4627,7 +4629,7 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   local Xd, Fd = both(pe)
   must(Xd.connect(ends))
   local replaced = must(Xd.post(request()))
-  local cancelledJob = must(Xd.post(request()))
+  local canceledJob = must(Xd.post(request()))
   Xd.cancel()
   local busyJob = must(Xd.post(request()))
   Fd.busy = true
@@ -4639,8 +4641,8 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   local leftJob = must(Xd.post(request()))
   Xd.disconnect()
   local d = done(pe)
-  eq("done: a job replaced, cancelled, cancelled while Aseprite was busy, accepted or left by disconnecting is noted",
-    { d[replaced], d[cancelledJob], d[busyJob], d[answeredJob], d[leftJob] }, { 0, 0, 0, 1, 0 })
+  eq("done: a job replaced, canceled, canceled while Aseprite was busy, accepted or left by disconnecting is noted",
+    { d[replaced], d[canceledJob], d[busyJob], d[answeredJob], d[leftJob] }, { 0, 0, 0, 1, 0 })
 
   -- A request lost in a crash is noted too once it is closed: deleting the
   -- CLOSED verdict and writing a reply does not bring it back.
@@ -4849,7 +4851,7 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
     return { agents = slurp(agentsPath), spare = fs.isFile(sparePath), kept = Xo2.agentsKept(),
              status = readJson(fs.joinPath(dir, "status.json")).agents_kept }
   end
-  local NOTES = "\n## Our notes\nAlways use 8 colours.\n"
+  local NOTES = "\n## Our notes\nAlways use 8 colors.\n"
   eq("refresh: the spare renamed to AGENTS.md, notes added at the end: one file, kept as it is",
     oneFileAgain("one-file-renamed", function(agentsPath, sparePath)
       os.remove(agentsPath)
@@ -4911,11 +4913,11 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   -- The window's folder help says the person's AGENTS.md was kept.
   local imp = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)
   local UIk = imp("ui")
-  UIk.setup({ preferences = { root = older, connected = true, version = "0.3.0" }, path = ext,
+  UIk.setup({ preferences = { root = older, connected = true, version = "0.4.0" }, path = ext,
               newCommand = function() end, newMenuGroup = function() end, newMenuSeparator = function() end })
   local helpK = UIk.testHooks.helpText()
   local UIn = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)("ui")
-  UIn.setup({ preferences = { root = folderA, connected = true, version = "0.3.0" }, path = ext,
+  UIn.setup({ preferences = { root = folderA, connected = true, version = "0.4.0" }, path = ext,
               newCommand = function() end, newMenuGroup = function() end, newMenuSeparator = function() end })
   check("window: the folder help says when the person's AGENTS.md was kept",
     has(helpK[1], "did not overwrite the AGENTS.md") and has(helpK[1], "BITBRAIN-PLAYBOOK.md")
@@ -4956,8 +4958,8 @@ section("window: a file seen for the first time; refusals within the status rows
   end
   must(UI.act("connect", { folder = folder }))
 
-  -- Colour looked at, then back on a motion, where the person hides Artwork
-  -- with its eye icon: the canvas now shows what Colour shows.
+  -- Color looked at, then back on a motion, where the person hides Artwork
+  -- with its eye icon: the canvas now shows what Color shows.
   local spr = still("a paper lantern")
   must(UI.act("addMotion", { text = "a slow sway", from = "detail", frames = 3 }))
   local mot = UI.model().active
@@ -5024,7 +5026,7 @@ section("window: a file seen for the first time; refusals within the status rows
       spr:newTag(n + 1, n + 1).name = vtag
       tag.fromFrame = vf
     end, { "or use Edit > Undo." }, { "ask", "approve", "remove" })
-    refused("neighbour", spr, function() spr:deleteTag(C.tag(spr, vtag)) end,
+    refused("neighbor", spr, function() spr:deleteTag(C.tag(spr, vtag)) end,
       { "put that tag back.", "put that tag back over its frames." }, { "ask", "approve", "remove" })
     refused("own", spr, function() spr:deleteTag(C.tag(spr, mtag)) end,
       { "'" .. mtag .. "' over its frames again." }, { "ask", "approve" })
@@ -5233,15 +5235,161 @@ section("gated calls", function()
   walk(ext, "")
   table.sort(files)
   eq("gated calls: the Lua files of the extension", files,
-    { "bb/canvas.lua", "bb/exchange.lua", "bb/files.lua", "bb/grid.lua", "bb/loader.lua", "bb/pipeline.lua",
+    { "bb/api.lua", "bb/canvas.lua", "bb/exchange.lua", "bb/files.lua", "bb/grid.lua", "bb/loader.lua", "bb/pipeline.lua",
       "bb/presets.lua", "bb/prompts.lua", "bb/state.lua", "bb/ui.lua", "plugin.lua" })
   eq("gated calls: none is named outside bb/files.lua", elsewhere, {})
   check("gated calls: bb/files.lua is where files, the clipboard and the bundled palettes are reached",
     own["io.open"] and own["os.rename"] and own["os.remove"] and own["makeAllDirectories"] and own["app.clipboard"]
       and own["fromResource"], own)
-  check("gated calls: and it runs no program, loads no code and opens no connection",
-    not own["os.execute"] and not own["io.popen"] and not own["WebSocket"] and not own["loadfile"] and not own["require("],
+  check("gated calls: it starts one thing only, its own private script, and loads no code or connection itself",
+    own["os.execute"] and not own["io.popen"] and not own["WebSocket"] and not own["loadfile"] and not own["require("],
     own)
+end)
+
+-- 16b. The assistant setting: a chat window, and an API key ------------------------------------
+section("assistant: a chat window and an API key", function()
+  local folder = inRoot("assistant-modes")
+  fs.makeAllDirectories(folder)
+  local imp = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)
+  local UI, Fw, Xw, Aw = imp("ui"), imp("files"), imp("exchange"), imp("api")
+  local clip = ""
+  Fw.clipGet = function() return clip end
+  Fw.clipSet = function(text)
+    clip = tostring(text)
+    return true
+  end
+  local wprefs = {}
+  UI.setup({ preferences = wprefs, path = ext, newCommand = function() end, newMenuGroup = function() end,
+             newMenuSeparator = function() end })
+  must(UI.act("connect", { folder = folder }))
+  local function faces()
+    local m = UI.model()
+    return { m.main and m.main.text or false, m.second and m.second.text or false }
+  end
+  local function menuText(id)
+    for _, item in ipairs(UI.model().menu) do
+      if item.id == id then return item.text end
+    end
+    return nil
+  end
+  local function closeExtra()
+    for i = #app.sprites, 1, -1 do app.sprites[i]:close() end
+  end
+
+  eq("assistant: the folder is the default", { Aw.mode(), menuText("assistant") },
+    { "folder", "Assistant: in the shared folder..." })
+
+  -- A chat window: asking copies the request, and Paste reply shows the options.
+  local ok, said = UI.act("assistant", { mode = "chat" })
+  check("assistant: a chat window is chosen", ok == true and Aw.mode() == "chat" and wprefs.assistant == "chat"
+    and menuText("assistant") == "Assistant: a chat window...", said)
+  ok, said = UI.act("practice")
+  local job = Xw.waiting()
+  check("assistant: chat: the request is copied as it is raised, no menu needed",
+    ok == true and job and has(clip, "# BitBrain request " .. job) and has(said, "Paste reply"), said)
+  eq("assistant: chat: the main button is Paste reply", faces(), { "Paste reply", "Cancel request" })
+  clip = "```json\n" .. json.encode({ options = {
+    { label = "mug", frames = { { "................", "................", "................",
+      "....BBBBBBB.....", "....BBBBBBB.....", "....BBBBBBB.....", "....BBBBBBB.....", "....BBBBBBB.....",
+      "....BBBBBBB.....", "....BBBBBBB.....", "....BBBBBBB.....", "....BBBBBBB.....", "................",
+      "................", "................", "................" } } } } }) .. "\n```"
+  local before = #app.sprites
+  ok, said = UI.act("pasteReply")
+  check("assistant: chat: one press of Paste reply puts the options on screen",
+    ok == true and #app.sprites == before + 1 and has(said, "connected"), said)
+  closeExtra()
+
+  -- An API key: the request goes to the service at once; the answer comes back through the same checks.
+  local address = app.params.api
+  if not address then
+    check("assistant: the stand-in AI service was given (run the tests with tests/run_all.py)", false)
+    return
+  end
+  local function waitFor(cond, seconds)
+    local finish = os.clock() + (seconds or 30)
+    while os.clock() < finish do
+      UI.tick()
+      if cond() then return true end
+      local pause = os.clock() + 0.2
+      while os.clock() < pause do end
+    end
+    return false
+  end
+  ok, said = UI.act("assistant", { mode = "api", key = "sk-or-abc", model = "" })
+  check("assistant: an OpenRouter key alone picks the service and a default model",
+    ok == true and has(said, "anthropic/claude-opus-5.5") and has(said, "OpenRouter"), said)
+  ok, said = UI.act("assistant", { mode = "api", key = "", model = "" })
+  check("assistant: an empty key is asked for", ok == nil and has(said, "Paste your API key first"), said)
+  ok, said = UI.act("assistant", { mode = "api", key = "not a key!", model = "" })
+  check("assistant: a key with spaces in it is refused", ok == nil and has(said, "does not look like an API key"), said)
+  ok, said = UI.act("assistant", { mode = "api", key = "xyz123", model = "" })
+  check("assistant: a key of an unknown service, with no address, is refused", ok == nil and has(said, "cannot tell"), said)
+  check("assistant: a refused key changes nothing", wprefs.apiKey == "sk-or-abc", wprefs.apiKey)
+
+  ok, said = UI.act("assistant", { mode = "api", key = "test-key-123", model = "fake-good", address = address })
+  check("assistant: a key, a model and an address of its own", ok == true and has(said, "fake-good"), said)
+  ok, said = UI.act("practice")
+  job = Xw.waiting()
+  check("assistant: api: the request is sent as it is raised", ok == true and job and has(said, "Sent to fake-good"), said)
+  eq("assistant: api: the window names the model it waits for", faces(), { "Waiting for fake-good", "Cancel request" })
+  local arrived = waitFor(function() return Xw.waiting() == nil end)
+  check("assistant: api: the answer arrives and is accepted",
+    arrived and faces()[1] == "Show options (2)" and has(slurp(fs.joinPath(folder, "jobs", job, "result.md")),
+      "Attempt 1: ACCEPTED"), UI.model().status)
+  local sent = slurp(fs.joinPath(folder, "jobs", job, "api-request.json")) or ""
+  check("assistant: api: what was sent is the request, with no key and no folder name in it",
+    has(sent, "practice request") and not has(sent, "test-key-123") and not has(sent, folder:gsub("\\", "/")), sent:sub(1, 200))
+  local private = fs.joinPath(fs.userConfigPath, "bitbrain-private")
+  eq("assistant: api: nothing with the key is left on disk", fs.isDirectory(private) and fs.listFiles(private) or {}, {})
+  local function keyIn(dir)
+    for _, name in ipairs(fs.listFiles(dir)) do
+      local path = fs.joinPath(dir, name)
+      if fs.isDirectory(path) then
+        if keyIn(path) then return true end
+      elseif has(slurp(path) or "", "test-key-123") then
+        return true
+      end
+    end
+    return false
+  end
+  check("assistant: api: the key is nowhere in the shared folder", not keyIn(folder))
+  before = #app.sprites
+  ok, said = UI.act("show")
+  check("assistant: api: Show options opens the practice drawing", ok == true and #app.sprites == before + 1, said)
+  closeExtra()
+
+  -- A reply with mistakes goes back to the model with the problems, and the corrected one is taken.
+  must(UI.act("assistant", { mode = "api", key = "test-key-123", model = "fake-bad-then-good", address = address }))
+  must(UI.act("practice"))
+  job = Xw.waiting()
+  arrived = waitFor(function() return Xw.waiting() == nil end)
+  local verdict = slurp(fs.joinPath(folder, "jobs", job, "result.md")) or ""
+  check("assistant: api: a reply with mistakes is sent back, and the second answer is accepted",
+    arrived and has(verdict, "Attempt 2: ACCEPTED") and fs.isFile(fs.joinPath(folder, "jobs", job, "reply.1.json"))
+      and faces()[1] == "Show options (2)", { verdict, UI.model().status })
+  local again = slurp(fs.joinPath(folder, "jobs", job, "api-request.json")) or ""
+  check("assistant: api: the second request carries the problems found", has(again, "Your reply was not accepted"), again:sub(-300))
+  must(UI.act("discard"))
+
+  -- A service that says no: the request is closed and the window says why.
+  must(UI.act("assistant", { mode = "api", key = "test-key-123", model = "fake-error", address = address }))
+  must(UI.act("practice"))
+  job = Xw.waiting()
+  arrived = waitFor(function() return Xw.waiting() == nil end)
+  local m = UI.model()
+  check("assistant: api: an error from the service closes the request and is shown",
+    arrived and has(m.status, "said: Invalid key") and m.main.text ~= "Waiting for fake-error"
+      and has(slurp(fs.joinPath(folder, "jobs", job, "result.md")) or "", "the AI service's answer could not be used"),
+    { m.status, m.main and m.main.text })
+
+  -- Back to the folder: nothing is sent or copied any more.
+  must(UI.act("assistant", { mode = "folder" }))
+  clip = ""
+  ok, said = UI.act("practice")
+  check("assistant: folder again: the request only waits in the folder",
+    ok == true and clip == "" and not fs.isFile(fs.joinPath(folder, "jobs", Xw.waiting(), "api-request.json"))
+      and has(said, "look in the shared folder"), said)
+  must(UI.act("cancel"))
 end)
 
 -- 17. Nothing half-written is left behind -------------------------------------------------------

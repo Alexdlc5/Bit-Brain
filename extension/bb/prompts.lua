@@ -139,7 +139,7 @@ return function(import)
   local function palette(req)
     local lines = { "## Palette" }
     if req.stage == "shape" then
-      lines[#lines + 1] = "This stage has no colours yet."
+      lines[#lines + 1] = "This stage has no colors yet."
       lines[#lines + 1] = "- `#` = filled"
       lines[#lines + 1] = "- `.` = empty"
     else
@@ -147,11 +147,11 @@ return function(import)
       for _, pair in ipairs(type(req.palette) == "table" and req.palette or {}) do
         lines[#lines + 1] = "- `" .. tostring(pair[1]) .. "` = " .. tostring(pair[2])
       end
-      -- Said, so that the assistant does not go looking for a colour it was
+      -- Said, so that the assistant does not go looking for a color it was
       -- told about elsewhere (a standing note, the direction).
       local left = math.tointeger(tonumber(req.palette_left_out)) or 0
       if left > 0 then
-        lines[#lines + 1] = count(left, "more colour") .. " in the person's palette did not fit and "
+        lines[#lines + 1] = count(left, "more color") .. " in the person's palette did not fit and "
           .. "cannot be used in this request."
       end
     end

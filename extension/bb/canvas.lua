@@ -3,7 +3,7 @@
 -- Layers are found by a role stored in their properties, never by name, so the
 -- person can rename them freely:
 --   group       "BitBrain", holding everything below
---   shape, colour, art      the three working layers
+--   shape, color, art      the three working layers
 --   candidates  the group of option layers; each option layer carries
 --               `option = k` and `step = <step id>`, so one step's options can
 --               never be mistaken for another's
@@ -41,7 +41,7 @@ return function(import)
   end
 
   local WORK = { "shape", "colour", "art" }
-  local ROLE_NAME = { shape = "1 Shape", colour = "2 Colour", art = "3 Artwork" }
+  local ROLE_NAME = { shape = "1 Shape", colour = "2 Color", art = "3 Artwork" }
   local ORDER = { shape = 1, colour = 2, art = 3 }
 
   -- Create the extension's layers (inside one group) if they are not there yet.
@@ -293,7 +293,7 @@ return function(import)
     return pc.rgbaA(px) > 0
   end
 
-  -- Two pixels are the same if both are empty or both hold the same colour.
+  -- Two pixels are the same if both are empty or both hold the same color.
   local function same(a, b)
     if not solid(a) then return not solid(b) end
     return a == b
@@ -391,7 +391,7 @@ return function(import)
   end
 
   -- Put back in `cand` each see-through pixel of `current` for which
-  -- `unchanged(px, got)` says the option kept its colour. Grids carry no
+  -- `unchanged(px, got)` says the option kept its color. Grids carry no
   -- opacity, so without this every soft pixel would come back solid.
   function M.keepTranslucent(cand, current, unchanged)
     for y = 0, cand.height - 1 do
@@ -504,7 +504,7 @@ return function(import)
     return img
   end
 
-  -- Colours -------------------------------------------------------------------
+  -- Colors -------------------------------------------------------------------
   local function hexOf(r, g, b)
     return string.format("#%02x%02x%02x", r, g, b)
   end
@@ -515,13 +515,13 @@ return function(import)
     return tonumber(r, 16), tonumber(g, 16), tonumber(b, 16)
   end
 
-  -- "#rrggbb" -> an opaque pixel value, or nil if the text is not a colour.
+  -- "#rrggbb" -> an opaque pixel value, or nil if the text is not a color.
   function M.pixel(hex)
     local r, g, b = channels(hex)
     return r and pc.rgba(r, g, b, 255) or nil
   end
 
-  -- The sprite palette's opaque colours as "#rrggbb", in order, without repeats.
+  -- The sprite palette's opaque colors as "#rrggbb", in order, without repeats.
   function M.palette(spr)
     local pal = spr.palettes[1]
     local out, seen = {}, {}
@@ -538,8 +538,8 @@ return function(import)
     return out
   end
 
-  -- Append to the sprite's palette the colours it lacks. Returns how many were added.
-  function M.addColours(spr, hexes)
+  -- Append to the sprite's palette the colors it lacks. Returns how many were added.
+  function M.addColors(spr, hexes)
     local have, missing = {}, {}
     for _, hex in ipairs(M.palette(spr)) do have[hex] = true end
     for _, hex in ipairs(hexes) do
@@ -560,7 +560,7 @@ return function(import)
     return #missing
   end
 
-  -- Replace the sprite's palette with exactly these colours.
+  -- Replace the sprite's palette with exactly these colors.
   function M.usePalette(spr, hexes)
     local pal = Palette(math.max(#hexes, 1))
     for i, hex in ipairs(hexes) do
@@ -570,9 +570,9 @@ return function(import)
     spr:setPalette(pal)
   end
 
-  -- The colours used in a list of images as "#rrggbb", in first-seen order.
-  -- A translucent pixel counts as its colour at full strength.
-  function M.distinctColours(images)
+  -- The colors used in a list of images as "#rrggbb", in first-seen order.
+  -- A translucent pixel counts as its color at full strength.
+  function M.distinctColors(images)
     local out, seen = {}, {}
     for i = 1, #images do
       local img = images[i]

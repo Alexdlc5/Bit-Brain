@@ -33,6 +33,7 @@ person's hand-placed pixels on top, and never writes to an approved step.
   jobs/<id>/reply.json        written by the assistant
   jobs/<id>/reply.<n>.json    a reply the extension has taken and judged (n = attempt number)
   jobs/<id>/result.md         the extension's verdict on the latest attempt
+  jobs/<id>/api-*.json, .txt  only with an API key: what was sent to the AI service and what came back
 ```
 
 Who writes what:
@@ -120,7 +121,7 @@ at a time. Raising a new one closes the old one.
 ## 2. status.json
 
 ```json
-{"protocol": 1, "app": "BitBrain", "version": "0.3.0",
+{"protocol": 1, "app": "BitBrain", "version": "0.4.0",
  "waiting": "0007-colour", "request": "jobs/0007-colour/request.md",
  "playbook": "AGENTS.md", "agents_kept": false, "updated": "2026-12-14T08:15:02Z"}
 ```
@@ -160,12 +161,12 @@ connected in Aseprite.
 | `id` | the job id |
 | `session` | identifies the piece the request belongs to |
 | `step` | id of the step in the piece: `shape`, `colour`, `detail`, `var1`, `mot2`, ... (an id, not the name of a timeline tag: the person may rename tags in Aseprite) |
-| `stage` | what kind of drawing is wanted: `shape`, `colour`, `detail`, `variation`, `motion`, `practice` |
+| `stage` | what kind of drawing is wanted: `shape`, `colour`, `detail`, `variation`, `motion`, `practice` (the ids keep the spelling `colour` of the first versions, so that pieces and folders made with them keep working; the Color step is meant) |
 | `width`, `height` | canvas size in pixels |
 | `frames` | number of frames every option must have |
 | `options` | number of options wanted, 1 to 4 |
-| `palette` | ordered pairs of symbol and `#rrggbb` colour |
-| `palette_left_out` | how many colours of the person's palette did not fit into `palette` and cannot be used in this request; `0` when all fit, always `0` in the shape stage |
+| `palette` | ordered pairs of symbol and `#rrggbb` color |
+| `palette_left_out` | how many colors of the person's palette did not fit into `palette` and cannot be used in this request; `0` when all fit, always `0` in the shape stage |
 | `fps`, `loop` | motion only: how the motion plays, as the person set it in the window. `fps` is the speed in frames a second; `loop` is `forward` (the last frame leads back into the first), `reverse` (played from the last frame to the first, frame 1 leading back into the last) or `pingpong` (forward and then back, so the first and last frames need not join up). Both are `false` in other stages |
 | `subject`, `style` | the person's description of the piece |
 | `title` | the person's description of a variation or motion, else empty |
@@ -188,14 +189,14 @@ spaces too.)
 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
 ```
 
-so a palette has at most 62 colours (`palette_left_out` counts the colours that did not fit). `.`
+so a palette has at most 62 colors (`palette_left_out` counts the colors that did not fit). `.`
 always means empty (transparent). `#` appears only in
 masks (`shape`, `locked`, `only`) and in the shape stage, where the drawing itself is a mask: in a
 shape-stage request `current` uses `#` and `.`.
 
 **No opacity.** Grids carry no opacity, so an assistant cannot change how see-through a pixel is. A
-see-through pixel in a draft is sent as the palette colour nearest to it. When a reply leaves that
-pixel at that colour, the extension keeps the pixel's own opacity; when the reply changes it, the
+see-through pixel in a draft is sent as the palette color nearest to it. When a reply leaves that
+pixel at that color, the extension keeps the pixel's own opacity; when the reply changes it, the
 new pixel is solid.
 
 **Stages.**
@@ -203,11 +204,11 @@ new pixel is solid.
 | Stage | What is wanted | What the request carries |
 |---|---|---|
 | `shape` | one solid outline shape of the subject, `#` and `.` only | `current` as a mask, if there is a draft |
-| `colour` | flat colour areas | `shape` when a shape was approved |
-| `detail` | shading, highlights, small features | `shape` when approved; `current` holds the draft to work on, normally the approved flat colours |
+| `colour` | flat color areas | `shape` when a shape was approved |
+| `detail` | shading, highlights, small features | `shape` when approved; `current` holds the draft to work on, normally the approved flat colors |
 | `variation` | a new one-frame take on the approved artwork | `reference`; `title` |
 | `motion` | an animation of `frames` frames | `reference`; `title`; `current`, `locked`, `pinned` per frame |
-| `practice` | a fixed test drawing (16 x 16, 2 options, 5 colours) | palette only |
+| `practice` | a fixed test drawing (16 x 16, 2 options, 5 colors) | palette only |
 
 ## 4. request.md
 
@@ -241,7 +242,7 @@ Plays at 8 frames a second, forward, as a loop: ...  (motion only)
 - `.` = empty (transparent)
 - `A` = #1a1c2c
 ...
-2 more colours in the person's palette did not fit ... (only when palette_left_out is not 0)
+2 more colors in the person's palette did not fit ... (only when palette_left_out is not 0)
 
 ### Approved shape (`#` = inside the shape)
 ### Approved artwork (the design to build on)
@@ -327,7 +328,7 @@ reply, not only the lines above`.
 | `bad-run` | malformed run, or one that leaves the canvas | `option 1, frame 2, run 3: leaves the canvas` |
 
 A reply is accepted only when there are no errors. An accepted reply is resolved to full grids:
-change lists and `"keep"` are applied, and shape-stage grids are normalised to `#` and `.`.
+change lists and `"keep"` are applied, and shape-stage grids are normalized to `#` and `.`.
 
 ### What happens to an accepted reply
 
@@ -335,9 +336,9 @@ Nothing, until the person presses "Show options" in Aseprite. Then, for each opt
 enforces the following, in this order, before anything is shown:
 
 1. pinned frames are kept whole;
-2. except in the shape stage: a see-through pixel of the draft that the option left at its colour
+2. except in the shape stage: a see-through pixel of the draft that the option left at its color
    keeps its own opacity (see "No opacity" in section 3);
-3. colour stage only: pixels outside the approved shape are trimmed;
+3. color stage only: pixels outside the approved shape are trimmed;
 4. the selection: pixels outside it are put back to the current draft. The selection is the one
    the extension kept in the `.aseprite` file when the person asked, not the `only` field of
    `request.json`, which the assistant could change. A request raised through `ask.json` has no
@@ -358,7 +359,7 @@ after a crash), and its palette from `request.json`.
 
 The palette works the same way. For a request the person raised in the window, the symbols of
 the reply are read with the palette kept in the `.aseprite` file when the person asked, so
-changing `palette` in `request.json` changes no colour. A request raised through `ask.json` is
+changing `palette` in `request.json` changes no color. A request raised through `ask.json` is
 read with the palette in its `request.json`.
 
 The results appear as option layers. The person previews them, uses one, draws over it or discards
@@ -395,7 +396,7 @@ Fix these and write reply.json again. Nothing was shown to the person.
 ```
 
 ```
-CLOSED: the person cancelled this request. Do not answer it.
+CLOSED: the person canceled this request. Do not answer it.
 ```
 
 After `ACCEPTED`, `status.json` has `"waiting": false` and the job is finished. After
@@ -407,11 +408,12 @@ stops waiting for it without a reply. The reasons it writes:
 
 | Reason | When |
 |---|---|
-| `the person cancelled this request` | More... > "Cancel the waiting request" |
+| `the person canceled this request` | More... > "Cancel the waiting request" |
 | `the person approved this step`, `the person skipped this step`, `the person removed this step` | the step the request was raised for was approved, skipped or removed |
 | `the step this request was raised for is gone` | that step was taken away (by Edit > Undo, for example) and a new step took its place |
 | `a newer request replaced this one` | the person raised another request in the window (an `ask.json` cannot: it is refused while a request is waiting) |
 | `the person connected another folder`, `the person disconnected the folder` | the folder was changed or disconnected |
+| `the AI service's answer could not be used` | with an API key: the service could not be reached or said no, or three answers in a row were not accepted |
 | `Aseprite did not keep the details of this request; the person needs to ask again` | at the first thing BitBrain did after Aseprite started, or when the folder was connected: `status.json` named a job that Aseprite's preferences do not remember as waiting, or the job they remember as waiting had a reply judged that they do not know of (see "After a restart" below) |
 
 The job is then finished: an assistant stops working on it and does not answer it. Another job may
@@ -434,7 +436,7 @@ On that look the only job waited for is the one Aseprite's preferences remember 
 only while it can still wait:
 
 - A job the preferences remember as finished is never waited for again, whatever its `result.md`
-  says now. Every way a job ends is noted there: accepted (with the attempt), cancelled, replaced
+  says now. Every way a job ends is noted there: accepted (with the attempt), canceled, replaced
   by a newer request, its step approved, skipped, removed or gone, the folder changed or
   disconnected, or closed on this look. They keep this for the 64 newest jobs.
 - With the job they remember as waiting they also remember how many replies to it were judged so
@@ -520,7 +522,7 @@ person can also put files there themselves, or ask the assistant to.
 |---|---|---|
 | `intro.md` | the introduction of every request | nothing |
 | `stage-shape.md`, `stage-practice.md` | the task text of the shape stage and of the practice request | nothing |
-| `stage-colour.md` | the task text of the colour stage | `{{#has_shape}}`, `{{^has_shape}}` |
+| `stage-colour.md` | the task text of the color stage | `{{#has_shape}}`, `{{^has_shape}}` |
 | `stage-detail.md` | the task text of the detail stage | `{{#has_draft}}`, `{{^has_draft}}` |
 | `stage-variation.md` | the task text of a variation | `{{title}}` |
 | `stage-motion.md` | the task text of a motion | `{{title}}`, `{{frames_wanted}}` |
@@ -568,20 +570,36 @@ cannot change what the extension validates or enforces.
 
 ## 9. Replies without files
 
-An assistant that cannot write files can still be used. While a request is waiting (after "Ask for
-options" or More... > "Test my assistant"), the More... menu has two more entries.
-"Copy request (for a chat window)" puts `request.md` on the clipboard; the assistant answers with
-the reply JSON in one code block; More... > "Paste reply (from a chat window)" judges that text
-exactly as it would a `reply.json` (it is recorded as `reply.<n>.json`, and `result.md` is
-written). If it is not accepted, the window shows the errors and puts a correction message on the
-clipboard to paste back to the assistant.
+An assistant that cannot write files can still be used. More... > "Assistant" chooses how
+requests reach it:
+
+- **Your assistant, in the shared folder** (the default): everything above.
+- **A chat window.** "Ask for options" puts `request.md` on the clipboard straight away and the
+  main button becomes "Paste reply". The assistant answers with the reply JSON in one code block;
+  "Paste reply" judges that text exactly as it would a `reply.json` (it is recorded as
+  `reply.<n>.json`, and `result.md` is written) and, when it is accepted, puts the options on the
+  canvas at once. If it is not accepted, the window shows the errors and puts a correction message
+  on the clipboard to paste back to the assistant. While a request is waiting, More... > "Copy
+  request" and "Paste reply" do the same from the menu in any mode.
+- **An AI service, with an API key.** Optional; nothing else in BitBrain needs a key. "Ask for
+  options" sends `request.md` to the service at once, with a short instruction to answer with the
+  JSON only. The key decides the service: OpenRouter (`sk-or-`, one key for models from many
+  companies), Anthropic (`sk-ant-`), OpenAI (`sk-`), Google (`AIza`), or any address that speaks
+  the OpenAI chat format. The answer is judged like a pasted reply. One that is not accepted is
+  sent back to the model with the problems, up to three answers in all; after that, or if the
+  service cannot be reached, the request is closed with `the AI service's answer could not be
+  used`. The job folder then also holds `api-request.json` (the body sent, without the key),
+  `api-response.json` (the service's answer), `api-error.txt` and `api-done.txt`. The key is kept
+  in Aseprite's settings and, for the moment it takes to start a request, in a file in
+  `bitbrain-private` in Aseprite's settings folder; never in the shared folder. The request is sent by `curl`,
+  started in the background from `bb/files.lua`, so Aseprite never waits for it.
 
 ## 10. A complete exchange
 
 `status.json`:
 
 ```json
-{"protocol": 1, "app": "BitBrain", "version": "0.3.0",
+{"protocol": 1, "app": "BitBrain", "version": "0.4.0",
  "waiting": "0003-colour", "request": "jobs/0003-colour/request.md",
  "playbook": "AGENTS.md", "agents_kept": false, "updated": "2026-12-14T09:30:11Z"}
 ```

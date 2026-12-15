@@ -2,7 +2,7 @@
 
 Usage: python tools/make_brand.py [path to Aseprite's data/fonts/aseprite_font.png]
 
-The logo is a 16 x 16 drawing in three colours of DawnBringer 32, the palette
+The logo is a 16 x 16 drawing in three colors of DawnBringer 32, the palette
 Aseprite starts with. Text is set in the Aseprite Font (c) David Capello,
 CC BY 4.0, read from your own Aseprite installation: the font file itself is
 not part of this repository.
@@ -45,7 +45,7 @@ OPPPDPPPPPDPDDPO
 """
 
 
-# The three rules, as 16 x 16 icons: an option waiting to be picked, a lock, a tick.
+# The three rules, as 16 x 16 icons: an option waiting to be picked, a lock, a check mark.
 RULES = ["""
 ................
 .OO.OO.OO.OO.OO.
@@ -181,7 +181,7 @@ def window(im, font, x0, y0, x1, y1, title):
 
 
 def button(im, font, x0, y0, w, label, pressed=False):
-    """An Aseprite button, 13 high, label centred."""
+    """An Aseprite button, 13 high, label centered."""
     x1, y1 = x0 + w, y0 + 13
     box(im, x0 + 1, y0, x1 - 1, y1, BLACK)
     box(im, x0, y0 + 1, x1, y1 - 1, BLACK)
@@ -200,7 +200,7 @@ def banner(font):
     text(im, font, 109, 64, "You direct. Your AI assistant drafts.", BLACK)
     text(im, font, 109, 75, "Aseprite keeps every pixel you approve.", BLACK)
     x = 108
-    for i, label in enumerate(("Shape", "Colour", "Detail", "Variations", "Motion")):
+    for i, label in enumerate(("Shape", "Color", "Detail", "Variations", "Motion")):
         w = text_width(font, label) + 14
         button(im, font, x, 92, w, label)
         x += w + 9
@@ -229,7 +229,7 @@ def checker(im, x0, y0, w, h):
 
 def stages(font, folder):
     """The same piece after each step, from PNGs exported out of Aseprite:
-    shape.png, colour.png, detail.png and motion-1.png, motion-2.png, ..."""
+    shape.png, color.png, detail.png and motion-1.png, motion-2.png, ..."""
     def art(name, scale):
         src = Image.open(os.path.join(folder, name)).convert("RGBA")
         return src.resize((src.width * scale, src.height * scale), Image.NEAREST)
@@ -239,7 +239,7 @@ def stages(font, folder):
     im = Image.new("RGBA", (400, 222), DESK)
     window(im, font, 4, 4, 396, 218, "A piece, step by step")
     x = 26
-    for i, (name, label) in enumerate((("shape.png", "1 Shape"), ("colour.png", "2 Colour"), ("detail.png", "3 Detail"))):
+    for i, (name, label) in enumerate((("shape.png", "1 Shape"), ("color.png", "2 Color"), ("detail.png", "3 Detail"))):
         tile = art(name, 3)
         box(im, x - 1, 23, x + tile.width + 1, 25 + tile.height, BLACK)
         checker(im, x, 24, tile.width, tile.height)
@@ -275,7 +275,7 @@ def stages(font, folder):
 
 def showcase(font, folder):
     """An animated window showing one piece's steps, its motion playing on the right.
-    Reads shape.png, colour.png, detail.png and run-1.png, run-2.png, ... from folder.
+    Reads shape.png, color.png, detail.png and run-1.png, run-2.png, ... from folder.
     Returns the frames at twice the size, ready for save_gif."""
     def art(name, scale):
         src = Image.open(os.path.join(folder, name)).convert("RGBA")
@@ -296,7 +296,7 @@ def showcase(font, folder):
         text(im, font, x + (w - text_width(font, words)) // 2, ground + 8, words, BLACK)
 
     x = 16
-    for name, words in (("shape.png", "1 Shape"), ("colour.png", "2 Colour"), ("detail.png", "3 Detail")):
+    for name, words in (("shape.png", "1 Shape"), ("color.png", "2 Color"), ("detail.png", "3 Detail")):
         tile(base, art(name, 2), x, ground - still_size)
         label(base, x, still_size, words)
         text(base, font, x + still_size + 7, ground - still_size // 2 - 6, ">", SHADE, 2)
@@ -311,10 +311,10 @@ def showcase(font, folder):
 
 
 def save_gif(frames, path, ms):
-    """Writes frames with an exact palette: these pictures use far fewer than 256 colours."""
+    """Writes frames with an exact palette: these pictures use far fewer than 256 colors."""
     colours = sorted({c for f in frames for _, c in f.convert("RGB").getcolors(1 << 16)})
     if len(colours) > 256:
-        raise ValueError("more than 256 colours")
+        raise ValueError("more than 256 colors")
     flat = [v for c in colours for v in c] + [0] * (768 - 3 * len(colours))
     holder = Image.new("P", (1, 1))
     holder.putpalette(flat)

@@ -38,7 +38,7 @@ wait a few seconds and look again. Shell access is not required; it only makes w
 ## 2. Check it with the practice request
 
 In the BitBrain window choose More... > "Test my assistant". This raises a small fixed request
-(a 16 x 16 mug, 2 options, 5 colours) that does not touch any artwork. Then tell the assistant to
+(a 16 x 16 mug, 2 options, 5 colors) that does not touch any artwork. Then tell the assistant to
 answer the waiting request.
 
 - It worked if the main button changes to "Show options (2)". Press it: a new 16 x 16 file opens
@@ -79,17 +79,22 @@ is fine: the extension only touches the files named in PROTOCOL.md.
 
 ## 4. Assistants that cannot touch files
 
-Any chat assistant works by copy and paste, with no setup. The two menu entries below appear only
-while a request is waiting, so first press "Ask for options" (or choose More... > "Test my
-assistant"). Then:
+Any chat assistant works by copy and paste. Choose More... > "Assistant" > "A chat window (copy
+and paste)" once. Then:
 
-1. In the BitBrain window: More... > "Copy request (for a chat window)".
+1. Press "Ask for options". The request is put on the clipboard.
 2. Paste it into the chat. The request is complete on its own and asks for JSON in one code block.
-3. Copy the assistant's answer. In the window: More... > "Paste reply (from a chat window)".
+3. Copy the assistant's whole answer and press "Paste reply". Accepted options go on the canvas at once.
 
 Prose or a code fence around the JSON does not matter. If the reply is not accepted, the window
 lists what was wrong and puts a correction message on the clipboard; paste that back into the chat
-and repeat step 3.
+and repeat step 3. The menu entries More... > "Copy request" and "Paste reply" do the same, whatever
+is chosen under Assistant; they appear only while a request is waiting.
+
+A model with an API key needs no assistant program at all: More... > "Assistant" > "An AI service,
+with my API key". OpenRouter, Anthropic, OpenAI and Google keys are recognized, and any service
+that speaks the OpenAI chat format works through "Other address". PROTOCOL.md, section 9, says
+what is sent.
 
 ## 5. Making a command or skill for your tool
 
@@ -145,7 +150,7 @@ For a strong model:
 
 - Larger canvases are realistic, up to the recommended 64 pixels a side.
 - Put craft direction in `house-style.md` and `intro.md`: the light direction, how many shades per
-  colour, whether to outline, what to avoid. Strong models follow such notes closely.
+  color, whether to outline, what to avoid. Strong models follow such notes closely.
 - Encourage change lists for revisions and motion in `stage-motion.md` and `reply.md`; they keep
   frames consistent and replies short.
 - Ask for 3 or 4 options when exploring a first idea, and say in `intro.md` how different from each

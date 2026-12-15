@@ -23,12 +23,12 @@
     "only": false
   },
   "reply": {
-    "options": [{"label": "drawn with colour symbols", "frames": [["..AA..", ".A##B.", ".ABBA.", "..#A.."]]}]
+    "options": [{"label": "drawn with color symbols", "frames": [["..AA..", ".A##B.", ".ABBA.", "..#A.."]]}]
   },
   "expect": {
     "ok": true,
     "options": 1,
-    "labels": ["drawn with colour symbols"],
+    "labels": ["drawn with color symbols"],
     "frames": [
       [["..##..", ".####.", ".####.", "..##.."]]
     ]

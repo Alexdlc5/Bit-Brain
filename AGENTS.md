@@ -3,10 +3,11 @@
 ## What this repository is
 
 BitBrain is an Aseprite extension for human-directed, AI-assisted pixel art and pixel
-animation. A person builds a piece in stages (Shape, Colour, Detail, then Variations and Motions)
+animation. A person builds a piece in stages (Shape, Color, Detail, then Variations and Motions)
 and reviews, edits and approves each stage. The drawing is done by the person's own AI assistant,
-which talks to the extension only through plain files in a shared folder. There is no API key, no
-network code, no helper program, and no Python at runtime.
+which talks to the extension only through plain files in a shared folder, or through a chat window
+by copy and paste. No API key is needed. As an option, a person can give BitBrain one API key; then
+it sends requests itself with `curl` (see PROTOCOL.md, section 9). There is no Python at runtime.
 
 The extension enforces three rules itself, whatever an assistant returns:
 
@@ -24,6 +25,7 @@ extension/                  the Aseprite extension (Lua only)
   bb/grid.lua               text grids <-> images; reply parsing and validation
   bb/prompts.lua            builds request.md from templates
   bb/exchange.lua           the shared-folder protocol
+  bb/api.lua                the optional API key: builds the request body, reads the answer
   bb/state.lua  bb/canvas.lua  bb/pipeline.lua   the staged workflow; pipeline enforces the rules
   bb/presets.lua            canvas sizes and palettes
   bb/ui.lua                 the window
@@ -43,7 +45,8 @@ docs/media/                 screen recordings and pictures used by the documents
 tools/bb_check.py           Python mirror of the reply validator (development only)
 tools/fake_assistant.py     rule-based stand-in assistant for tests and demos
 tools/make_brand.py         draws the logo and banner in docs/brand/ (development only)
-tests/                      e2e.lua (Aseprite batch mode), test_tools.py, fixtures/, run_all.py
+tests/                      e2e.lua (Aseprite batch mode), test_tools.py, fixtures/, run_all.py,
+                            fake_service.py (a stand-in AI service on 127.0.0.1 for the API tests)
 build.py                    packs extension/ into dist/*.aseprite-extension
 .github/workflows/          ci.yml (tests and build on every push), release.yml (a "v" tag makes a
                             GitHub release with the package)
@@ -102,14 +105,18 @@ written as a model (`UI.model()`, `UI.act()`) that works without a dialog, and t
   script file, so `io.open`, `os.rename`, `os.remove`, `app.fs.makeDirectory`,
   `app.fs.makeAllDirectories`, `Image:saveAs`, `Image{fromFile=}`, `Sprite:saveAs`,
   `Sprite:saveCopyAs`, `Palette{fromResource=}`, `Palette{fromFile=}`, `app.clipboard`,
-  `os.execute` and `WebSocket` may appear in that one file and nowhere else. People read that file
-  before trusting it: keep it short and plain, and keep its refusal of paths outside the shared
-  folder and the extension folder.
+  `os.execute` and `WebSocket` may appear in that one file and nowhere else. `os.execute` is used
+  for one thing only: starting the private script that sends a request when the person gave a key.
+  People read that file before trusting it: keep it short and plain, and keep its refusal of paths
+  outside the shared folder, the extension folder and `bitbrain-private` in Aseprite's settings.
 - **The three rules are enforced in `extension/bb/pipeline.lua` and must stay there.** Never move
   that enforcement into the prompts, the playbook, the validator or the window, and never make it
   depend on what a reply says. A reply is untrusted input.
-- **No network code.** No sockets, no HTTP, no API keys, no helper process, nothing that runs
-  outside Aseprite at runtime. Python is for tests and development tools only.
+- **The API key stays optional and contained.** Nothing may need a key; the shared folder and the
+  chat window must keep working without one. Network traffic happens only through `curl`, started
+  from `bb/files.lua` when the person chose "An AI service" under More... > Assistant. The key never
+  goes into the shared folder or a log, and its connection file is deleted before `curl` sends.
+  No sockets or HTTP in Lua. Python is for tests and development tools only.
 - No timer may touch the artwork. Options are placed on the canvas only by the person's own
   "Show options" action.
 - Load modules with the loader (`dofile`), not `require` or `loadfile`. Module shape:
@@ -125,8 +132,10 @@ written as a model (`UI.model()`, `UI.act()`) that works without a dialog, and t
   the old one.
 - The minimum Aseprite version is 1.3.14 (`os.rename` and `os.remove` came with it). Say so
   wherever a document names a version.
-- Text shown to people: plain sentences, British "colour", no jargon, no exclamation marks. The
+- Text shown to people: plain sentences in American English ("color"), no jargon, no exclamation
+  marks. Data names keep their first spelling so that older pieces and folders keep working: the
+  step and stage id `colour`, job ids such as `0003-colour` and the template `stage-colour.md`. The
   audience is illustrators, designers and animators; do not assume characters, facings or sheets.
 - Lua style: 2-space indent, locals, short functions, comments that explain why.
 - No personal names, email addresses or machine-specific paths anywhere in the repository, except
-  the credit a licence requires (see README.md, Credits).
+  the credit a license requires (see README.md, Credits).

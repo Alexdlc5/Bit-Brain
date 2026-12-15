@@ -438,7 +438,7 @@ def error_lines(errors):
 # The command line ----------------------------------------------------------------
 def _read(path):
     # A byte that is not UTF-8 is kept as a lone surrogate, so parse_reply can
-    # refuse the text as grid.lua does (and recognise UTF-16).
+    # refuse the text as grid.lua does (and recognize UTF-16).
     with open(path, encoding="utf-8", errors="surrogateescape", newline="") as handle:
         return handle.read()
 
@@ -473,7 +473,7 @@ def write_preview(path, request, result, scale=None):
         try:
             colours[pair[0]] = tuple(int(pair[1].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
         except (IndexError, TypeError, ValueError, AttributeError):
-            continue  # a pair that is not [symbol, "#rrggbb"] has no colour to show
+            continue  # a pair that is not [symbol, "#rrggbb"] has no color to show
     gap = scale
     most = max(len(option["frames"]) for option in result["options"])
     picture = Image.new(

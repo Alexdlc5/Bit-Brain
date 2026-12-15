@@ -10,13 +10,20 @@
 --   * read a text file that is inside the shared folder you connected, or
 --     inside the extension's own folder (its prompt texts and its playbook);
 --   * write, rename, delete and make folders inside the shared folder only;
---   * read and set the clipboard text, when you choose "Copy request" or
---     "Paste reply";
---   * load one of Aseprite's bundled palettes by name.
+--   * read and set the clipboard text: when you ask for options with "A chat
+--     window" chosen, when you press Paste reply, and from the More... menu;
+--   * load one of Aseprite's bundled palettes by name;
+--   * only if you give BitBrain an API key (More... > Assistant): keep two
+--     small files in "bitbrain-private" in Aseprite's own settings folder,
+--     and start one of them in the background. That file runs curl, the
+--     download tool that comes with Windows 10 and later, macOS and Linux, to
+--     send one request to the AI service your key belongs to; bb/api.lua
+--     writes it. Without a key nothing is ever started.
 --
--- What it cannot do: touch any path outside those two folders (a path with
--- ".." in it is refused outright), run programs, or use the network. There is
--- no such code here or anywhere else in the extension.
+-- What it cannot do: touch any path outside those folders (a path with ".."
+-- in it is refused outright), start anything but those files, or reach the
+-- network in any other way. There is no such code here or anywhere else in
+-- the extension.
 --
 -- F.busy is true while one of these calls is in flight, which is when one of
 -- Aseprite's permission windows may be open. The rest of the extension waits
@@ -31,9 +38,10 @@ return function(import)
   local F = { busy = false, denied = false }
   local fs = app.fs
   local WINDOWS = fs.pathSeparator == "\\"
-  local ALLOW = "When Aseprite asks, tick \"Don't show this specific alert again for this script\" and press Allow."
+  local ALLOW = "When Aseprite asks, check \"Don't show this specific alert again for this script\" and press Allow."
 
   local shared, extension -- the two roots, in the form clean() gives
+  local privateRoot -- <Aseprite's settings folder>/bitbrain-private, as given to the system
 
   -- Allowed paths -------------------------------------------------------------
   -- One spelling per path, for comparing: forward slashes, none doubled or
@@ -65,6 +73,8 @@ return function(import)
     sharedRoot = clean(sharedPath) and sharedPath or nil
     shared = clean(sharedPath)
     extension = clean(extensionPath)
+    privateRoot = fs.userConfigPath and fs.userConfigPath ~= "" and fs.joinPath(fs.userConfigPath, "bitbrain-private")
+      or nil
   end
 
   function F.root()
@@ -211,7 +221,7 @@ return function(import)
     return text
   end
 
-  -- The text goes to a neighbouring "<name>.bitbrain-tmp" file first and is
+  -- The text goes to a neighboring "<name>.bitbrain-tmp" file first and is
   -- renamed into place, so nobody reading the folder ever sees half a file.
   function F.write(path, text)
     if not below(shared, path) then return refused(path) end
@@ -257,6 +267,66 @@ return function(import)
   function F.clipSet(text)
     local ok, err = gated(setClipboardText, tostring(text))
     if not ok then return nil, problem("copy to", "the clipboard", err, true) end
+    return true
+  end
+
+  -- The API key's files ---------------------------------------------------------
+  -- Kept apart from the shared folder, which assistants read. `name` is a plain
+  -- file name: letters, digits, "-", "_" and ".".
+  local function privateFile(name)
+    if not privateRoot or type(name) ~= "string" or not name:match("^[%w%-_%.]+$") or name:find("..", 1, true) then
+      return nil
+    end
+    return fs.joinPath(privateRoot, name)
+  end
+
+  function F.privatePath(name)
+    return privateFile(name)
+  end
+
+  function F.writePrivate(name, text)
+    local path = privateFile(name)
+    if not path then return refused(name) end
+    local ok, err = gated(makeFolders, privateRoot)
+    if ok then ok, err = gated(writeAll, path, text) end
+    if not ok then return nil, problem("write", path, err, true) end
+    return true
+  end
+
+  function F.removePrivate(name)
+    local path = privateFile(name)
+    if not path or not fs.isFile(path) then return true end
+    local ok, err = gated(erase, path)
+    if not ok then return nil, problem("remove", path, err, true) end
+    return true
+  end
+
+  function F.privateFiles()
+    return privateRoot and F.list(privateRoot) or {}
+  end
+
+  -- Starts the private file `name` in the background and returns at once:
+  -- a PowerShell script on Windows (hidden, so no window stays open), a shell
+  -- script elsewhere.
+  local function start(path)
+    local command
+    if WINDOWS then
+      if path:find('"', 1, true) then error("the path holds a quotation mark", 0) end
+      command = 'start "" /b powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "'
+        .. path .. '"'
+    else
+      command = "sh '" .. path:gsub("'", "'\\''") .. "' >/dev/null 2>&1 &"
+    end
+    local ok = os.execute(command)
+    if not ok then error("the system refused to start it", 0) end
+    return true
+  end
+
+  function F.launch(name)
+    local path = privateFile(name)
+    if not path or not fs.isFile(path) then return refused(name) end
+    local ok, err = gated(start, path)
+    if not ok then return nil, problem("start", path, err, true) end
     return true
   end
 

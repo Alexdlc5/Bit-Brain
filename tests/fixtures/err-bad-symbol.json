@@ -25,7 +25,7 @@
   "reply": {
     "options": [
       {
-        "label": "one report per row; # is not a colour",
+        "label": "one report per row; # is not a color",
         "frames": [["..xy..", ".ABBA.", ".A##A.", "..AA.."]]
       }
     ]

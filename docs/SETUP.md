@@ -14,7 +14,7 @@ It takes a few minutes. Nothing here needs an API key or an account.
 
 ## 1. Install the extension
 
-1. Download `bitbrain-0.3.0.aseprite-extension` from the
+1. Download `bitbrain-0.4.0.aseprite-extension` from the
    [Releases page](https://github.com/Alexdlc5/bitbrain/releases). To build it yourself instead, run
    `python build.py` in this repository; the file is written to `dist/`.
 2. In Aseprite choose Edit > Preferences > Extensions > Add Extension and pick the file.
@@ -35,13 +35,13 @@ or a `prompts` or `jobs` folder with something in it, is refused, so nothing of 
 overwritten.
 
 <p align="center">
-  <img src="media/connect.gif" width="968" alt="Connecting the folder: press Connect folder, tick the box and allow, twice.">
+  <img src="media/connect.gif" width="968" alt="Connecting the folder: press Connect folder, check the box and allow, twice.">
 </p>
 
 1. Keep the folder shown, or type another, and press "Connect folder".
-2. Aseprite shows its own "Security" prompt, saying a script wants to **write** a file. Tick
+2. Aseprite shows its own "Security" prompt, saying a script wants to **write** a file. Check
    "Don't show this specific alert again for this script", then press "Allow Write Access".
-3. A second prompt says the script wants to **read** that file. Tick the same box, then press
+3. A second prompt says the script wants to **read** that file. Check the same box, then press
    "Allow Read Access".
 
 That is all. If you decline a prompt nothing is connected, and you can press the button again.
@@ -51,16 +51,18 @@ That is all. If you decline a prompt nothing is connected, and you can press the
 Aseprite protects your files from scripts by asking before a script touches them, and it names the
 script that is asking. For BitBrain that is always the same small file, `bb/files.lua`.
 
-- Aseprite grants the permission to that script file, not to a folder. After you tick the box
+- Aseprite grants the permission to that script file, not to a folder. After you check the box
   twice, `bb/files.lua` can read and write files without Aseprite asking again, including after a
-  restart. The same permission lets it use the clipboard (for "Copy request" and "Paste reply")
-  and load Aseprite's bundled palettes.
+  restart. The same permission lets it use the clipboard (for a chat window) and load Aseprite's
+  bundled palettes.
 - The limit to the shared folder is enforced by the code in that file. It refuses to write anywhere
   outside the shared folder, and it reads only there and in the extension's own folder.
 - It is the only file in the extension that makes such calls, and it is short and written to be
   read: [extension/bb/files.lua](../extension/bb/files.lua).
-- Never tick "Give full trust to this script": BitBrain does not need it.
-- The extension contains no network code.
+- Never check "Give full trust to this script": BitBrain does not need it.
+- BitBrain itself goes online only if you give it an API key (see "One API key" below). Then
+  `bb/files.lua` starts `curl` in the background to send each request to the service you chose,
+  and nothing else. Without a key it never runs a program or opens a connection.
 
 ## 3. Bring your assistant
 
@@ -108,14 +110,41 @@ Nothing in the exchange is specific to one company's model.
 
 ### Any chat window
 
-No setup at all, and no file access needed.
+No file access needed. Once, choose More... > "Assistant" > "A chat window (copy and paste)" and
+press OK. Then, for every request:
 
-1. In BitBrain press "Ask for options", then choose More... > "Copy request (for a chat window)".
+1. Press "Ask for options". The request is copied for you.
 2. Paste it into the chat and copy the whole answer.
-3. Choose More... > "Paste reply (from a chat window)".
+3. Press "Paste reply". The options appear on the canvas at once.
 
 If the answer is malformed, BitBrain says what was wrong and puts a short correction on the
 clipboard to paste back into the chat.
+
+### One API key (optional)
+
+BitBrain needs no key. If you would rather not keep an assistant open at all, it can send each
+request to an AI service itself:
+
+1. Choose More... > "Assistant" > "An AI service, with my API key".
+2. Paste the key. The service is recognized from how the key starts:
+
+   | Key starts with | Service | Model when the field is empty |
+   |---|---|---|
+   | `sk-or-` | [OpenRouter](https://openrouter.ai/keys): one key for Claude, GPT, Gemini, Llama and many more | Claude Opus 5.5 |
+   | `sk-ant-` | [Anthropic](https://console.anthropic.com/) | Claude Opus 5.5 |
+   | `sk-` | OpenAI | type a model name |
+   | `AIza` | Google | type a model name |
+
+   Any other service that speaks the OpenAI chat format works too: put its address in
+   "Other address".
+3. Press OK. The first time a request is sent, Aseprite asks once more, this time whether
+   `bb/files.lua` may run a program (it starts `curl`): check "Don't show this specific alert again
+   for this script" and allow it. "Ask for options" now sends the request, the button reads "Waiting for" the model,
+   and "Show options" appears when the drawings arrive. An answer with mistakes is sent back to the
+   model with the list of problems, up to three answers in all.
+
+The service charges your account for each request, at its own prices. The key is kept in Aseprite's settings on this computer and is never written to the shared folder.
+To stop using it, choose another option in the same window.
 
 ## 4. Check that it works
 
@@ -131,9 +160,9 @@ second layer in the timeline to see the other. Now you know the whole loop works
 | The button stays on "Waiting for your assistant" | Your assistant has not answered. Tell it a request is waiting, or say "keep watching" so it answers by itself from now on. "Cancel request" takes the request back. |
 | Your assistant says its file is not being picked up | The BitBrain window has to be open in Aseprite for replies to be picked up. Open it from Sprite > BitBrain > Open / Close Window (the same item closes it). If the window is open and its status line says Aseprite did not allow something, press any button in the window: BitBrain pauses until you act. |
 | "The reply was not accepted" | The reply broke a rule of the format, for example a row with too many symbols. Your assistant is told exactly what to fix and tries again by itself; in a chat window, paste the correction that is on the clipboard. |
-| Aseprite's Security prompt comes back | The box "Don't show this specific alert again for this script" was not ticked. Tick it this time. |
+| Aseprite's Security prompt comes back | The box "Don't show this specific alert again for this script" was not checked. Check it this time. |
 | You pressed "Stop Script" by mistake | Press the button again. If Aseprite no longer asks, open Edit > Preferences > Extensions, select BitBrain, and remove and add it again. |
-| "BitBrain works in RGB colour" | Choose Sprite > Color Mode > RGB Color. "Use my open artwork" offers to convert for you. |
+| "BitBrain works in RGB color" | Choose Sprite > Color Mode > RGB Color. "Use my open artwork" offers to convert for you. |
 | Your assistant draws badly | Use a smaller canvas, give a clearer direction, ask for fewer options, or add standing notes in `prompts/house-style.md`. BitBrain cannot make a weak model draw well. |
 | You want another folder | When nothing is waiting: More... > "Folder and help" > "Use another folder". A request that is waiting is closed when you change folder. |
 

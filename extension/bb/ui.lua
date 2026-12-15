@@ -13,6 +13,7 @@ return function(import)
   local F, X = import("files"), import("exchange")
   local S, C, P = import("state"), import("canvas"), import("pipeline")
   local presets = import("presets")
+  local A = import("api")
   local UI = {}
 
   local TITLE = "BitBrain"
@@ -33,15 +34,15 @@ return function(import)
   local WAITING = "Waiting for your assistant"
   local BUSY = "Aseprite is waiting for an answer in another window. Answer it, then try again."
   local EXPLAIN = "BitBrain and your assistant work through one shared folder."
-  local GUIDE = "Aseprite will ask twice: once to write, once to read. Each time tick 'Don't show this "
+  local GUIDE = "Aseprite will ask twice: once to write, once to read. Each time check 'Don't show this "
     .. "specific alert again for this script', then Allow. It names one small file, bb/files.lua, "
     .. "which writes only inside this folder."
   local HELP = {
     "Your assistant works in the folder below. Its instructions are in AGENTS.md there: ask it to read "
       .. "that file, then to answer the request that is waiting.",
-    "With a chat window instead: once a request is waiting (press Ask for options, or More... > Test my "
-      .. "assistant), More... > Copy request, paste it into the chat, copy the answer, then More... > Paste reply. "
-      .. "The two entries are there only while a request is waiting.",
+    "With a chat window instead, or an API key: choose More... > Assistant. With a chat window, Ask for options "
+      .. "copies the request; paste it into the chat, copy the whole answer, then press Paste reply. With a key, "
+      .. "BitBrain sends the request itself.",
     "Whatever your assistant draws arrives as options. Nothing replaces your work until you press Use this one.",
   }
   -- In place of HELP's first paragraph when the folder's AGENTS.md is the
@@ -70,6 +71,8 @@ return function(import)
   local raisedIn = {}       -- request id -> the open sprite it was raised in (a copy shares the session)
   local looked = {}         -- piece -> steps the window showed in place of the file's own (view state only)
   local runCommand          -- runs one of Aseprite's own windows; see actions.export
+  local tries = {}          -- request id -> answers asked of the AI service so far (with an API key)
+  local assistantEntry, assistantDialog -- defined further down
 
   -- Window state; all of it stays nil in batch mode.
   local dlg, timer, siteCode, watched, watchCode
@@ -446,6 +449,31 @@ return function(import)
     return id
   end
 
+  local function jobPaths(id)
+    return function(name) return X.jobPath(id, name) end
+  end
+
+  -- How a new request reaches the assistant, by the person's choice in More... >
+  -- Assistant. An assistant in the folder needs nothing (false is returned); for
+  -- a chat window the request goes on the clipboard; with an API key it is sent
+  -- at once. Returns the sentence to show, or nil and why not.
+  local function deliver(id)
+    local mode = A.mode()
+    if mode == "chat" then
+      local text = X.requestText(id)
+      if not text then return nil, "The request could not be read from the shared folder." end
+      local ok, err = F.clipSet(text)
+      if not ok then return nil, err end
+      return "Copied. Paste it into your chat, copy the whole answer, then press Paste reply."
+    elseif mode == "api" then
+      local ok, use = A.send(id, X.jobDir(id), jobPaths(id), X.requestText(id) or "")
+      if not ok then return nil, use end
+      tries[id] = 1
+      return "Sent to " .. use.model .. ". Options usually arrive within a minute or two."
+    end
+    return false
+  end
+
   -- A reply was accepted: remember whose it is, and say so in one sentence.
   local function accepted(id, count)
     local req = X.request(id)
@@ -527,7 +555,7 @@ return function(import)
   end
 
   -- Does the step's layer hold anything on its frames? Detail starts as a copy
-  -- of the approved flat colours: no draft of its own, but it may be all the
+  -- of the approved flat colors: no draft of its own, but it may be all the
   -- person wants.
   local function drawn(spr, step)
     local frames, work = P.frames(spr, step), C.workLayer(spr, step)
@@ -543,7 +571,9 @@ return function(import)
     elseif s.kind == "practice" then
       return face("Show options (" .. s.practice .. ")", "show"), face("Discard options", "discard")
     elseif s.kind == "waiting" then
-      return face(WAITING, false, false), face("Cancel request", "cancel")
+      if A.mode() == "chat" then return face("Paste reply", "pasteReply"), face("Cancel request", "cancel") end
+      local use = A.current()
+      return face(use and short("Waiting for " .. use.model, LIST) or WAITING, false, false), face("Cancel request", "cancel")
     elseif s.kind == "start" then
       return face("New piece", "new"), face("Use my open artwork", "import", spr ~= nil)
     elseif s.kind == "held" then
@@ -983,6 +1013,17 @@ return function(import)
     return list
   end
 
+  -- The menu entry names the choice in force, so it is seen without opening it.
+  function assistantEntry()
+    local mode = A.mode()
+    if mode == "chat" then return "Assistant: a chat window..." end
+    if mode == "api" then
+      local use = A.current()
+      return short("Assistant: " .. (use and use.model or "API key"), LIST - 3) .. "..."
+    end
+    return "Assistant: in the shared folder..."
+  end
+
   local function entry(list, id, text)
     list[#list + 1] = { id = id, text = text }
   end
@@ -1034,6 +1075,7 @@ return function(import)
       entry(list, "copyRequest", "Copy request (for a chat window)")
       entry(list, "pasteReply", "Paste reply (from a chat window)")
     end
+    entry(list, "assistant", assistantEntry())
     entry(list, "editPrompts", "Edit the prompts")
     entry(list, "practice", "Test my assistant")
     entry(list, "help", "Folder and help")
@@ -1175,10 +1217,10 @@ return function(import)
     end
     if spr.colorMode ~= ColorMode.RGB and not S.load(spr) then
       local agreed = args.convert == true or confirm({
-        "BitBrain works in RGB colour and this file is not.",
-        "Convert it? Edit > Undo brings the old colour mode back.",
+        "BitBrain works in RGB color and this file is not.",
+        "Convert it? Edit > Undo brings the old color mode back.",
       }, "Convert")
-      if not agreed then return nil, "Left as it is. BitBrain needs the file in RGB colour." end
+      if not agreed then return nil, "Left as it is. BitBrain needs the file in RGB color." end
       app.command.ChangePixelFormat { format = "rgb" }
     end
     local st, err = P.import(spr, { subject = subject, style = trim(args.style) })
@@ -1212,9 +1254,12 @@ return function(import)
     -- Within the status rows: what was left out, and how to reach the
     -- assistant, always; the request this one replaced when there is room.
     local left = req and tonumber(req.palette_left_out) or 0
-    local tail = (left > 0 and (" " .. plural(left, "colour") .. " of your palette did not fit and "
-      .. (left == 1 and "was" or "were") .. " left out.") or "")
-      .. " If your assistant is not watching the folder, tell it a request is waiting."
+    local lostColors = left > 0 and (" " .. plural(left, "color") .. " of your palette did not fit and "
+      .. (left == 1 and "was" or "were") .. " left out.") or ""
+    local sent, problem = deliver(id)
+    if sent == nil then return true, "Asked. " .. tostring(problem) .. lostColors end
+    if sent then return true, sent .. lostColors end
+    local tail = lostColors .. " If your assistant is not watching the folder, tell it a request is waiting."
     if before and not before.mine then
       local replaced = whose(spr, st, before) == "copy" and "Asked, replacing the other open file's request."
         or "Asked, replacing the request that was waiting."
@@ -1240,9 +1285,9 @@ return function(import)
   function actions.cancel()
     local id = X.waiting()
     if not id then return nil, "Nothing is waiting, so there is nothing to cancel." end
-    X.cancel("the person cancelled this request")
+    X.cancel("the person canceled this request")
     forget(id)
-    return true, "Cancelled. Your assistant is told not to answer it."
+    return true, "Canceled. Your assistant is told not to answer it."
   end
 
   local function showPractice()
@@ -1499,7 +1544,19 @@ return function(import)
       return nil, "That is not a reply: copy your assistant's whole answer, then choose Paste reply again."
     end
     local ok, result, judged = X.submitText(id, text)
-    if ok then return true, accepted(id, #result.options) end
+    if ok then
+      local said = accepted(id, #result.options)
+      -- With a chat window chosen, pasting is the person's own "show me": the
+      -- options go on screen at once when they belong to the step in front.
+      if A.mode() == "chat" then
+        local face = model(false).main
+        if face and face.action == "show" and face.enabled then
+          local shown, showSaid = actions.show()
+          if shown then return true, showSaid end
+        end
+      end
+      return true, said
+    end
     -- A reply that was never looked at (it could not be saved, say) has no
     -- mistakes to send back, and the person's copied answer stays on the clipboard.
     if not judged then return nil, tostring(result[1]) end
@@ -1529,7 +1586,15 @@ return function(import)
     local id, err = X.practice()
     if not id then return nil, err end
     practice = id
+    local sent, problem = deliver(id)
+    if sent == nil then return true, "Practice request raised. " .. tostring(problem) end
+    if sent then return true, "Practice request raised. " .. sent end
     return true, "Practice request raised. Ask your assistant to look in the shared folder."
+  end
+
+  function actions.assistant(args)
+    if args.mode == nil then return true end
+    return A.save(args.mode, args.key, args.model, args.address)
   end
 
   function actions.copyFolder()
@@ -1678,7 +1743,7 @@ return function(import)
 
   -- What the second button shows. A hidden widget gives up its row in
   -- Aseprite's dialogs, so where there is no second choice the button stays,
-  -- greyed out and blank: a space keeps a line's height, and no word on it can
+  -- grayed out and blank: a space keeps a line's height, and no word on it can
   -- be mistaken for something to press.
   local BLANK = " "
   local function secondFace(m)
@@ -1887,8 +1952,43 @@ return function(import)
     return statusText(said)
   end
 
+  -- An answer from the AI service, when the request that waits was sent with
+  -- an API key. It is judged like any pasted reply; one with mistakes goes back
+  -- to the model with the problems, up to A.ATTEMPTS answers in all.
+  local function pollService(events)
+    local id = X.waiting()
+    if not id or F.busy or F.denied or not F.exists(X.jobPath(id, "api-done.txt")) then return end
+    local got = A.collect(jobPaths(id))
+    if not got then return end
+    local function stop(said)
+      X.cancel("the AI service's answer could not be used")
+      forget(id)
+      if id == practice then practice = nil end
+      events[#events + 1] = { kind = "service" }
+      lastStatus = statusText(said)
+    end
+    if got.problem then return stop(got.problem) end
+    local ok, result, judged = X.submitText(id, got.text)
+    if ok then
+      events[#events + 1] = { kind = "reply", id = id, ok = true, count = #result.options }
+      return
+    end
+    if not judged then return stop(tostring(result[1])) end
+    local n = (tries[id] or 1) + 1
+    if n > A.ATTEMPTS then
+      return stop("The model's answer was not accepted " .. A.ATTEMPTS .. " times (" .. tostring(result[1])
+        .. "). Ask again, or try another model in More... > Assistant.")
+    end
+    local sent, err = A.retry(id, X.jobDir(id), jobPaths(id), got.text, result)
+    if not sent then return stop("The model's answer had mistakes and could not be sent back: " .. tostring(err)) end
+    tries[id] = n
+    events[#events + 1] = { kind = "service" }
+    lastStatus = "The model's answer had mistakes. It is correcting them (answer " .. n .. " of " .. A.ATTEMPTS .. ")."
+  end
+
   local function poll()
     local events = X.poll()
+    if A.mode() == "api" then pollService(events) end
     for _, ev in ipairs(events) do
       if ev.kind == "ask" then
         lastStatus = onAsk(ev)
@@ -1965,6 +2065,37 @@ return function(import)
     return data and { text = data.text, from = ids[data.from], frames = data.frames } or nil
   end
 
+  -- More... > Assistant: how requests reach the assistant. The key fields show
+  -- only when they are wanted.
+  local MODES = { "Your assistant, in the shared folder", "A chat window (copy and paste)",
+                  "An AI service, with my API key" }
+  local MODE_IDS = { folder = 1, chat = 2, api = 3 }
+
+  function assistantDialog()
+    local now = A.settings()
+    local d = Dialog { title = TITLE .. ": assistant" }
+    local KEYED = { "key", "model", "address", "note1", "note2" }
+    local function keyed(on)
+      for _, id in ipairs(KEYED) do d:modify { id = id, visible = on } end
+    end
+    d:combobox { id = "mode", label = "Requests go to", options = MODES, option = MODES[MODE_IDS[now.mode]],
+                 onchange = function() keyed(d.data.mode == MODES[3]) end }
+    d:entry { id = "key", label = "API key", text = now.key }
+    d:entry { id = "model", label = "Model", text = now.model }
+    d:entry { id = "address", label = "Other address", text = now.address }
+    d:label { id = "note1", text = "One OpenRouter key reaches Claude, GPT, Gemini and more." }
+    d:newrow()
+    d:label { id = "note2", text = "Leave Model empty for Claude Opus. Other address: optional." }
+    d:button { id = "ok", text = "OK" }
+    d:button { id = "cancel", text = "Cancel" }
+    keyed(now.mode == "api")
+    d:show()
+    local data = d.data
+    if not data.ok then return nil end
+    local mode = data.mode == MODES[2] and "chat" or data.mode == MODES[3] and "api" or "folder"
+    return { mode = mode, key = data.key, model = data.model, address = data.address }
+  end
+
   -- The paragraphs of "Folder and help" for the folder now connected.
   local function helpText()
     local paragraphs = {}
@@ -2019,6 +2150,8 @@ return function(import)
       return askVariation()
     elseif action == "addMotion" then
       return askMotion()
+    elseif action == "assistant" then
+      return assistantDialog()
     end
     return {}
   end
@@ -2253,6 +2386,7 @@ return function(import)
     lastStatus, folderText, onlySelection = "", nil, false
     picked, jobOf, unreadable, viewing, raisedIn, looked = {}, keptJobs(), {}, {}, {}, {}
     X.setup(plugin, plugin.path)
+    A.setup(prefs)
     practice = keptPractice()
   end
 
@@ -2317,6 +2451,8 @@ return function(import)
 
   -- For scripts that drive the window from outside.
   UI.testHooks = {
+    -- The More... > Assistant dialog itself, for a look in the real window.
+    assistantDialog = function() return assistantDialog() end,
     -- Set fields of the window (same keys as the widgets' ids).
     fill = function(values)
       if not dlg then return end

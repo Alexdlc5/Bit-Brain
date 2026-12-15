@@ -1,7 +1,7 @@
 -- Module loader. Every file in bb/ has the shape
 --   return function(import) local M = {} ... return M end
 -- and is loaded once, by path, with dofile (which never asks the person for
--- permission). A module gets its neighbours by calling import("name").
+-- permission). A module gets its neighbors by calling import("name").
 return function(base)
   local cache = {}
   local function import(name)

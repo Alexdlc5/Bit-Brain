@@ -14,8 +14,8 @@ tested and demonstrated without any model. The extension never needs it.
     python tools/fake_assistant.py <shared folder> --bad
         send a reply with a row that is too long first, then correct it (shows the retry path)
 
-What it draws, per stage: shape, a filled ellipse or rounded box; colour, the
-approved shape in two or three bands of palette colours; detail, the draft with
+What it draws, per stage: shape, a filled ellipse or rounded box; color, the
+approved shape in two or three bands of palette colors; detail, the draft with
 a darker outline and a highlight; variation, the approved artwork mirrored or
 moved; motion, part of the approved artwork moving a pixel per frame; practice,
 a small mug. It leaves locked pixels, pinned frames and everything outside an
@@ -134,7 +134,7 @@ def _silhouette(width, height, k):
 
 
 def _bands(mask, colours, direction):
-    """The mask filled with the colours in bands across its own extent."""
+    """The mask filled with the colors in bands across its own extent."""
     art = _blank(len(mask[0]), len(mask))
     spots = [(x, y) for y, row in enumerate(mask) for x, symbol in enumerate(row) if symbol != EMPTY]
     if not spots or not colours:
@@ -228,7 +228,7 @@ def _motion(source, k, frame):
 
 
 # Practice ---------------------------------------------------------------------------
-MUGS = ("wide mug", "tall mug with steam", "wide mug, another colour", "tall mug, another colour")
+MUGS = ("wide mug", "tall mug with steam", "wide mug, another color", "tall mug, another color")
 
 
 def _mug(width, height, tones, k):
@@ -270,7 +270,7 @@ def _draw(request, k, frame):
     if stage == "practice":
         return _mug(width, height, tones, k)
 
-    # What there is to build on, best first; an ellipse of flat colour if nothing.
+    # What there is to build on, best first; an ellipse of flat color if nothing.
     shape = _grid(request.get("shape"), width, height)
     if shape is None:
         shape = _ellipse(width, height) if _is_blank(draft) else draft

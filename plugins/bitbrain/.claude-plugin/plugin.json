@@ -1,7 +1,7 @@
 {
   "name": "bitbrain",
   "description": "Drawing assistant for BitBrain, the Aseprite extension for human-directed pixel art and animation. Answers drawing requests through a shared folder; the person picks and approves in Aseprite.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "BitBrain authors" },
   "license": "MIT",
   "keywords": ["aseprite", "pixel-art", "animation", "drawing"]

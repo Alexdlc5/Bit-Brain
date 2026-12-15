@@ -17,7 +17,7 @@ return function(import)
   -- VERSION must be package.json's (tests/test_tools.py checks it). It is not
   -- read from there: X.setup runs as Aseprite starts, and reading a file then
   -- could put Aseprite's permission question to the person at every start.
-  local X = { PROTOCOL = 1, APP = "BitBrain", VERSION = "0.3.0" }
+  local X = { PROTOCOL = 1, APP = "BitBrain", VERSION = "0.4.0" }
 
   local STAGES = { shape = true, colour = true, detail = true, variation = true, motion = true, practice = true }
   local NOT_CONNECTED = "Connect a shared folder first."
@@ -362,7 +362,7 @@ return function(import)
     return math.max(0, whole(value) or 0)
   end
 
-  -- Every job that ends, however it ends (accepted, cancelled, replaced by a
+  -- Every job that ends, however it ends (accepted, canceled, replaced by a
   -- newer request, closed as lost, its step gone), ends here: it is written
   -- down in prefs.done first, so that nothing found in its folder later, a
   -- result.md deleted or a reply written afterwards, can bring it back.
@@ -467,7 +467,7 @@ return function(import)
   -- Which job waits ----------------------------------------------------------------------
   -- A job that can still be waiting: a name of the shape the extension gives,
   -- a request, and no verdict yet other than NOT ACCEPTED. A request that was
-  -- cancelled (CLOSED) or answered (ACCEPTED) is never taken up again.
+  -- canceled (CLOSED) or answered (ACCEPTED) is never taken up again.
   local function open(id)
     if type(id) ~= "string" or not jobNumber(id) then return false end
     if not F.exists(jobFile(id, "request.json")) then return false end
@@ -1008,11 +1008,11 @@ return function(import)
 
   function X.cancel(reason)
     reason = trim(reason):gsub("[%. \t\r\n]+$", "")
-    if reason == "" then reason = "the person cancelled this request" end
+    if reason == "" then reason = "the person canceled this request" end
     local id = waiting
     if id and X.connected() and not F.busy then
       started()
-      -- Closed as lost by that first look: the person is cancelling it anyway.
+      -- Closed as lost by that first look: the person is canceling it anyway.
       if lost == id then lost = false end
       closeWaiting(reason)
       -- Not over a status.json that still names a lost request nobody has
@@ -1039,6 +1039,15 @@ return function(import)
     local from, to = text:find(folder, 1, true)
     if from then text = text:sub(1, from - 1) .. "jobs/" .. id .. text:sub(to + 1) end
     return text
+  end
+
+  -- A file of a job, and the job's folder (for sending a request with an API key).
+  function X.jobPath(id, name)
+    return jobFile(id, name)
+  end
+
+  function X.jobDir(id)
+    return jobFolder(id)
   end
 
   -- Judging a reply ---------------------------------------------------------------------

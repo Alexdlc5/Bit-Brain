@@ -213,7 +213,14 @@ def end_to_end(aseprite, base):
               ("ext", EXTENSION),
               ("work", os.path.join(folder, "files")),
               ("fixtures", os.path.join(TESTS, "fixtures"))]
-    output = run_in_aseprite(aseprite, folder, os.path.join(TESTS, "e2e.lua"), params)
+    # A stand-in AI service on this machine, for the API key path: no key or network needed.
+    sys.path.insert(0, TESTS)
+    import fake_service
+    server, address = fake_service.start()
+    try:
+        output = run_in_aseprite(aseprite, folder, os.path.join(TESTS, "e2e.lua"), params + [("api", address)])
+    finally:
+        server.shutdown()
     failures = [line for line in output.splitlines() if line.startswith("FAIL:")]
     last = re.search(r"^E2E (PASS|FAIL): (\d+) passed, (\d+) failed$", output, re.MULTILINE)
     if not last:

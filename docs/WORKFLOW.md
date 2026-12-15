@@ -53,7 +53,7 @@ varied or animated.
 ## One step, start to finish
 
 <p align="center">
-  <img src="media/workflow.gif" width="580" alt="Starting a piece and taking it through Shape, Colour and Detail: ask for options, look at them on the canvas, use one, approve.">
+  <img src="media/workflow.gif" width="580" alt="Starting a piece and taking it through Shape, Color and Detail: ask for options, look at them on the canvas, use one, approve.">
 </p>
 
 The window has one main button, and it always says what comes next.
@@ -67,7 +67,7 @@ The window has one main button, and it always says what comes next.
 | **Ask again** | Instead of "Show options" when the canvas changed since you asked: the options no longer fit, so ask for new ones. |
 | **Approve and go on** | Protects the step and moves to the next one. |
 | *Beside it:* **Ask for changes** | On a draft: asks for new options that keep every pixel you drew. |
-| *Beside it:* **Approve as it is** | On Detail when it already has a drawing (for example flat colours you are happy with): approves it without asking. |
+| *Beside it:* **Approve as it is** | On Detail when it already has a drawing (for example flat colors you are happy with): approves it without asking. |
 | **Go to** *a step* | On a finished step: takes you to the next step that still needs you. |
 | **Add a motion...** | When every step of the piece is finished: starts an animation. "Add a variation..." beside it starts a new take. Both are also in More... whenever Detail is approved. |
 
@@ -94,16 +94,16 @@ You can also draw a whole step yourself and approve it without asking for anythi
 ## The steps of a still
 
 <p align="center">
-  <img src="media/stages.png" width="800" alt="The same piece after Shape, Colour and Detail, and as a four-frame Motion.">
+  <img src="media/stages.png" width="800" alt="The same piece after Shape, Color and Detail, and as a four-frame Motion.">
 </p>
 
 | Step | What you get | Good directions |
 |---|---|---|
 | **Shape** | One solid outline shape, no detail. | "taller", "a wider base", "seen slightly from above" |
-| **Colour** | Flat colour areas inside the approved shape. | "warm paper, dark frame", "only three colours" |
-| **Detail** | Shading, highlights and small features on the approved colours. | "light from the top left", "less noise in the middle" |
+| **Color** | Flat color areas inside the approved shape. | "warm paper, dark frame", "only three colors" |
+| **Detail** | Shading, highlights and small features on the approved colors. | "light from the top left", "less noise in the middle" |
 
-Shape and Colour can be skipped (More... > "Skip this step"). The Step list at the top of the window
+Shape and Color can be skipped (More... > "Skip this step"). The Step list at the top of the window
 shows where each step stands and lets you look at any of them.
 
 To change a step you already approved, choose More... > "Reopen this step". Later steps that were
@@ -115,7 +115,7 @@ If you change an approved layer by hand, BitBrain notices and asks which you wan
 ## Variations
 
 Once the Detail step is approved, More... > "Add a variation..." adds a new one-frame take on your
-finished still, described in your own words: "lit from inside", "winter colours", "seen from
+finished still, described in your own words: "lit from inside", "winter colors", "seen from
 behind". It starts as a copy of the still and goes through the same ask, show, use, approve loop.
 Add as many as you like.
 
@@ -141,7 +141,7 @@ you chose. On a Motion step the window also shows:
 - **Play / Stop.**
 - **More... > "Pin this frame"**: a pinned frame is kept exactly as it is in every later option.
   Pin the frames you are happy with and ask again for the rest.
-- **More... > "Turn onion skin on"**, to see the neighbouring frames through the one you are on.
+- **More... > "Turn onion skin on"**, to see the neighboring frames through the one you are on.
 
 Hand-drawn pixels are kept frame by frame, just as in a still.
 
@@ -181,7 +181,7 @@ Every request your assistant receives is a readable text file in the shared fold
   format. Edit any of them in a text editor; your version is used from the next request. Delete a
   file to get the original back.
 - **`prompts/house-style.md`** holds your standing notes, added to every request: "light from the
-  top left", "never pure black", "two shades per colour at most". You can also ask your assistant
+  top left", "never pure black", "two shades per color at most". You can also ask your assistant
   to add a note there for you.
 
 Changing the prompts changes how the assistant is asked. It cannot weaken the three rules: those
@@ -194,7 +194,7 @@ The menu shows only what applies at the moment.
 | Entry | When it shows | What it does |
 |---|---|---|
 | Keep my changes to ... / Put back the approved ... | an approved layer was changed by hand | Accepts your change as the approved version, or restores the approved one. |
-| Skip this step | on Shape or Colour, before approval | Moves on without that step. |
+| Skip this step | on Shape or Color, before approval | Moves on without that step. |
 | Reopen this step | on an approved or skipped step | Makes it changeable again and marks later steps "check again". |
 | Add a variation... / Add a motion... | after Detail is approved | Adds a new step. |
 | Remove this step | on a variation or a motion | Removes the step and its frames. Edit > Undo brings it back. It is refused while one of those frames holds another step's work (which can happen after a timeline tag was moved or made again), and while a motion starts from this variation: remove that motion first. |
@@ -202,10 +202,11 @@ The menu shows only what applies at the moment.
 | Unlock my pixels | the step has locked pixels and is not finished | Lets new options change them again. |
 | Pin / Unpin this frame | on a motion that is not finished, on one of its frames | Keeps the frame you are on exactly as it is. |
 | Only change inside my selection | on a step that is not finished | Limits the next request to your selection. |
-| Turn onion skin on / off | a piece is open | Shows the neighbouring frames. |
+| Turn onion skin on / off | a piece is open | Shows the neighboring frames. |
 | Export... / Export as a sheet... | a file is open | Opens Aseprite's export dialogs. |
 | Cancel the waiting request | a request is waiting | Takes the request back; your assistant is told not to answer it. |
-| Copy request / Paste reply | a request is waiting | For working through a chat window. |
+| Copy request / Paste reply | a request is waiting | For working through a chat window from the menu. |
+| Assistant: ... | always | Where requests go: your assistant in the shared folder, a chat window (Ask copies, Paste reply shows), or an AI service with your API key. |
 | Edit the prompts | always | Puts the request texts where you can edit them. |
 | Test my assistant | always | Raises a small practice request. |
 | Folder and help | always | Shows the shared folder; copy its path or choose another. |
@@ -226,7 +227,7 @@ Edit > Keyboard Shortcuts:
 Your piece is an ordinary `.aseprite` file. BitBrain adds one layer group to it, named
 **BitBrain**, holding:
 
-- **1 Shape**, **2 Colour**, **3 Artwork**: the layers you and your assistant work on.
+- **1 Shape**, **2 Color**, **3 Artwork**: the layers you and your assistant work on.
 - **Options (pick one)**: where options sit while you choose. It appears when you press Show
   options and goes away when you use one or discard them.
 - **BitBrain memory (leave as is)**: a hidden group of memory layers. This is how BitBrain knows
@@ -244,9 +245,9 @@ own, outside that group, are never touched.
 ## Limits
 
 - **Canvas:** up to 64 pixels a side is recommended and 96 is the maximum.
-- **Colours:** the drawings of one step can use up to 62 colours. A larger palette works, but only
-  62 of its colours are offered to the assistant at a time.
-- **Colour mode:** RGB.
+- **Colors:** the drawings of one step can use up to 62 colors. A larger palette works, but only
+  62 of its colors are offered to the assistant at a time.
+- **Color mode:** RGB.
 - **One request waits at a time,** and a reply takes as long as your assistant takes.
 - **Quality depends on the assistant.** BitBrain guarantees the three rules and rejects malformed
   replies. It cannot make a weak model draw well.
