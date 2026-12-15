@@ -1,0 +1,44 @@
+name: Release
+
+# Pushing a tag such as v0.3.0 builds the package and attaches it to a GitHub
+# release of that name.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create the release and upload the package
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+
+      - name: The tag matches the version in extension/package.json
+        run: |
+          version=$(python -c "import json; print(json.load(open('extension/package.json'))['version'])")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME but extension/package.json says $version."
+            exit 1
+          fi
+
+      - name: Build the extension package
+        run: python build.py
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*.aseprite-extension
+          --repo "$GITHUB_REPOSITORY" --verify-tag --title "BitBrain $GITHUB_REF_NAME" --generate-notes

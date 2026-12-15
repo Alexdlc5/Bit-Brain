@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+
+      - name: Install Lua 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+
+      # Aseprite is not available here, so the end-to-end test is only parsed.
+      - name: Lua syntax check (the extension and tests/e2e.lua)
+        run: find extension tests -name "*.lua" -print0 | xargs -0 -n 1 luac5.4 -p
+
+      - name: Build the extension package
+        run: python build.py
