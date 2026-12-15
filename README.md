@@ -61,7 +61,7 @@ BitBrain one API key instead. That is optional, and the last row below.
 
 ### 1. Install the extension
 
-Download `bitbrain-0.4.0.aseprite-extension` from the
+Download `bitbrain-0.4.1.aseprite-extension` from the
 [Releases page](https://github.com/Alexdlc5/BitBrain_for_Aseprite/releases). In Aseprite choose
 Edit > Preferences > Extensions > Add Extension and pick the file. The window then opens from
 Sprite > BitBrain > Open / Close Window.
@@ -147,7 +147,7 @@ finished still or of one of its variations. You set the speed and the loop yours
 export through Aseprite's own dialogs as a GIF, a PNG sequence or a sheet.
 
 <p align="center">
-  <img src="docs/media/motion.gif" width="870" alt="Adding a motion, then stepping through its options and playing one.">
+  <img src="docs/media/motion.gif" width="888" alt="Adding a motion, stepping through its frames, approving it, and choosing its tag in Aseprite's export.">
 </p>
 
 <p align="center">

@@ -121,7 +121,7 @@ at a time. Raising a new one closes the old one.
 ## 2. status.json
 
 ```json
-{"protocol": 1, "app": "BitBrain", "version": "0.4.0",
+{"protocol": 1, "app": "BitBrain", "version": "0.4.1",
  "waiting": "0007-colour", "request": "jobs/0007-colour/request.md",
  "playbook": "AGENTS.md", "agents_kept": false, "updated": "2026-12-14T08:15:02Z"}
 ```
@@ -222,7 +222,7 @@ Its layout:
 
 ## The piece
 - Subject: ...
-- Style: ...
+- Detailed description: ...
 - Canvas: 32 wide x 32 high, in pixels
 
 ## Standing notes from the person         (only when prompts/house-style.md has text)
@@ -599,7 +599,7 @@ requests reach it:
 `status.json`:
 
 ```json
-{"protocol": 1, "app": "BitBrain", "version": "0.4.0",
+{"protocol": 1, "app": "BitBrain", "version": "0.4.1",
  "waiting": "0003-colour", "request": "jobs/0003-colour/request.md",
  "playbook": "AGENTS.md", "agents_kept": false, "updated": "2026-12-14T09:30:11Z"}
 ```

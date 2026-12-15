@@ -17,7 +17,7 @@ return function(import)
   -- VERSION must be package.json's (tests/test_tools.py checks it). It is not
   -- read from there: X.setup runs as Aseprite starts, and reading a file then
   -- could put Aseprite's permission question to the person at every start.
-  local X = { PROTOCOL = 1, APP = "BitBrain", VERSION = "0.4.0" }
+  local X = { PROTOCOL = 1, APP = "BitBrain", VERSION = "0.4.1" }
 
   local STAGES = { shape = true, colour = true, detail = true, variation = true, motion = true, practice = true }
   local NOT_CONNECTED = "Connect a shared folder first."

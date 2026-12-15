@@ -131,7 +131,7 @@ return function(import)
   local function piece(vars)
     local lines = { "## The piece" }
     lines[#lines + 1] = "- Subject: " .. (set(vars.subject) and vars.subject or "(not given: work from the drawings below)")
-    if set(vars.style) then lines[#lines + 1] = "- Style: " .. vars.style end
+    if set(vars.style) then lines[#lines + 1] = "- Detailed description: " .. vars.style end
     lines[#lines + 1] = "- Canvas: " .. vars.width .. " wide x " .. vars.height .. " high, in pixels"
     return table.concat(lines, "\n")
   end

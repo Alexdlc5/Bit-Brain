@@ -651,7 +651,7 @@ class Extension(threading.Thread):
 
     def status(self):
         write(self.path("status.json"), json.dumps({
-            "protocol": 1, "app": "BitBrain", "version": "0.4.0", "waiting": self.waiting or False,
+            "protocol": 1, "app": "BitBrain", "version": "0.4.1", "waiting": self.waiting or False,
             "request": "jobs/%s/request.md" % self.waiting if self.waiting else False,
             "updated": time.strftime("%Y-%m-%dT%H:%M:%S")}))
 

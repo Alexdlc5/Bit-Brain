@@ -42,7 +42,7 @@ Open the window from Sprite > BitBrain > Open / Close Window.
 | Field | What to put there |
 |---|---|
 | **What is it?** | A few words: "a paper lantern", "a tired robot", "a logo mark for a bakery". |
-| **Look (optional)** | The style you are after: "soft, rounded, storybook", "hard-edged, two-tone". |
+| **Detailed description (optional)** | More about the piece and the style you are after: "brass top, red paper, soft and rounded", "hard-edged, two-tone". |
 | **Size** | 16, 24, 32, 48 or 64 pixels a side, or Custom. 32 is a good start. |
 | **Palette** | One of the palettes bundled with Aseprite, or "Keep the current palette". |
 
@@ -122,7 +122,7 @@ Add as many as you like.
 ## Motion
 
 <p align="center">
-  <img src="media/motion.gif" width="870" alt="Adding a motion, then stepping through its options and playing one.">
+  <img src="media/motion.gif" width="888" alt="Adding a motion, stepping through its frames, approving it, and choosing its tag in Aseprite's export.">
 </p>
 
 More... > "Add a motion..." asks three things:

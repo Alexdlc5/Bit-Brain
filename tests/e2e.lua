@@ -412,7 +412,7 @@ section("connect", function()
   local updated = status.updated
   status.updated = nil
   eq("connect: status.json says nothing is waiting", status,
-    { protocol = 1, app = "BitBrain", version = "0.4.0", waiting = false, request = false,
+    { protocol = 1, app = "BitBrain", version = "0.4.1", waiting = false, request = false,
       playbook = "AGENTS.md", agents_kept = false })
   check("connect: status.json carries a timestamp in UTC, marked with Z",
     type(updated) == "string" and updated:match("^%d%d%d%d%-%d%d%-%d%dT%d%d:%d%d:%d%dZ$") ~= nil, updated)
@@ -480,7 +480,7 @@ section("still", function()
   })
   local md = slurp(jobFile(job1, "request.md")) or ""
   for _, text in ipairs({
-    "# BitBrain request " .. job1, "## The piece", "- Subject: a paper lantern", "- Style: clean, chunky",
+    "# BitBrain request " .. job1, "## The piece", "- Subject: a paper lantern", "- Detailed description: clean, chunky",
     "- Canvas: 16 wide x 16 high, in pixels", "## This pass",
     "Direction from the person for this pass: round and squat",
     "Wanted: 3 options, each with exactly 1 frame.", "## Palette", "`#` = filled", "## How to reply",
@@ -2205,7 +2205,7 @@ section("window", function()
   local manifest = readJson(fs.joinPath(ext, "package.json"))
   eq("plugin: package.json",
     { manifest.name, manifest.publisher, manifest.version, manifest.contributes and manifest.contributes.scripts[1].path },
-    { "bitbrain", "bitbrain", "0.4.0", "./plugin.lua" })
+    { "bitbrain", "bitbrain", "0.4.1", "./plugin.lua" })
   eq("plugin: the piece is stored under publisher/name", S.KEY, tostring(manifest.publisher) .. "/" .. tostring(manifest.name))
 end)
 
@@ -3577,14 +3577,14 @@ section("window: views, files and words", function()
       and not has(m.hint, "another file"), m.hint)
   must(UI.act("cancel"))
 
-  -- Where the window opens: the right edge below the bars, or where it was left if that still fits.
+  -- Where the window opens: left of the tool bar and below the other bars, or where it was left if that still fits.
   local place = UI.testHooks.place or function() end
-  eq("views: the window opens at the right edge, below the menu and tabs",
-    { place(1920, 1080, 1, 260, 400) }, { 1920 - 260 - 4, 60 })
-  eq("views: at twice the size, the margins double", { place(1920, 1080, 2, 260, 400) }, { 1920 - 260 - 8, 120 })
+  eq("views: the window opens left of the tool bar, below the menu and tabs",
+    { place(1920, 1080, 1, 260, 400) }, { 1920 - 260 - 36, 60 })
+  eq("views: at twice the size, the margins double", { place(1920, 1080, 2, 260, 400) }, { 1920 - 260 - 72, 120 })
   eq("views: where the person left it, when it fits", { place(1920, 1080, 1, 260, 400, 100, 200) }, { 100, 200 })
-  eq("views: not when it no longer fits", { place(1280, 720, 1, 260, 400, 1500, 200) }, { 1280 - 260 - 4, 60 })
-  eq("views: a short screen keeps the top in view", { place(800, 300, 1, 260, 400) }, { 800 - 260 - 4, 0 })
+  eq("views: not when it no longer fits", { place(1280, 720, 1, 260, 400, 1500, 200) }, { 1280 - 260 - 36, 60 })
+  eq("views: a short screen keeps the top in view", { place(800, 300, 1, 260, 400) }, { 800 - 260 - 36, 0 })
 
   local over = {}
   for _, hint in ipairs(hints) do
@@ -4913,11 +4913,11 @@ section("exchange: a restart, a crash, jobs brought back, and a copied playbook"
   -- The window's folder help says the person's AGENTS.md was kept.
   local imp = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)
   local UIk = imp("ui")
-  UIk.setup({ preferences = { root = older, connected = true, version = "0.4.0" }, path = ext,
+  UIk.setup({ preferences = { root = older, connected = true, version = "0.4.1" }, path = ext,
               newCommand = function() end, newMenuGroup = function() end, newMenuSeparator = function() end })
   local helpK = UIk.testHooks.helpText()
   local UIn = dofile(fs.joinPath(ext, "bb", "loader.lua"))(ext)("ui")
-  UIn.setup({ preferences = { root = folderA, connected = true, version = "0.4.0" }, path = ext,
+  UIn.setup({ preferences = { root = folderA, connected = true, version = "0.4.1" }, path = ext,
               newCommand = function() end, newMenuGroup = function() end, newMenuSeparator = function() end })
   check("window: the folder help says when the person's AGENTS.md was kept",
     has(helpK[1], "did not overwrite the AGENTS.md") and has(helpK[1], "BITBRAIN-PLAYBOOK.md")

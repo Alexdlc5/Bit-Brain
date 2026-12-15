@@ -14,7 +14,7 @@ It takes a few minutes. Nothing here needs an API key or an account.
 
 ## 1. Install the extension
 
-1. Download `bitbrain-0.4.0.aseprite-extension` from the
+1. Download `bitbrain-0.4.1.aseprite-extension` from the
    [Releases page](https://github.com/Alexdlc5/BitBrain_for_Aseprite/releases). To build it yourself instead, run
    `python build.py` in this repository; the file is written to `dist/`.
 2. In Aseprite choose Edit > Preferences > Extensions > Add Extension and pick the file.

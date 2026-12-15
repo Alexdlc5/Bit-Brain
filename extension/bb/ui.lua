@@ -1705,7 +1705,7 @@ return function(import)
   local GUIDE_LINES, EXPLAIN_LINES = wrap(GUIDE, LINE), wrap(EXPLAIN, LINE)
   local SECTION = {
     connect = { "folder", "connect" },
-    start = { "subject", "style", "size", "palette", "new", "import" },
+    start = { "subject", "styleLabel", "style", "size", "palette", "new", "import" },
     work = { "step", "note", "count" },
   }
   for i = 1, #EXPLAIN_LINES do table.insert(SECTION.connect, lineId("explain", i)) end
@@ -2258,10 +2258,10 @@ return function(import)
 
   -- Where the window opens. Where the person last put it, as long as it still
   -- fits inside Aseprite's window; else at the right edge of Aseprite's
-  -- window, below its menu, tool options and tabs, so it does not open over
-  -- the artwork. Everything is in the units of Aseprite's interface; `scale`
-  -- is its "UI Elements Scaling".
-  local BARS_HIGH, EDGE = 60, 4
+  -- window, below its menu, tool options and tabs and left of its tool bar, so
+  -- it does not open over the artwork or the tools. Everything is in the units
+  -- of Aseprite's interface; `scale` is its "UI Elements Scaling".
+  local BARS_HIGH, EDGE = 60, 36
   local function place(screenW, screenH, scale, w, h, keptX, keptY)
     local x, y = whole(keptX), whole(keptY)
     if x and y and x >= 0 and y >= 0 and x + w <= screenW and y + h <= screenH then return x, y end
@@ -2347,7 +2347,12 @@ return function(import)
       palettes[i], paletteOf[palette.label] = palette.label, palette.id
     end
     add("entry", { id = "subject", label = "What is it?", text = "" })
-    add("entry", { id = "style", label = "Look (optional)", text = "" })
+    -- Above its field rather than beside it, so this long label does not
+    -- make the window wider than in its other sections.
+    dlg:newrow()
+    add("label", { id = "styleLabel", text = "Detailed description (optional)" })
+    dlg:newrow()
+    add("entry", { id = "style", text = "" })
     add("combobox", { id = "size", label = "Size", options = sizes, option = defaultSize or sizes[1],
                       onchange = onSize })
     add("number", { id = "customW", label = "Wide, high", text = "32", decimals = 0 })
